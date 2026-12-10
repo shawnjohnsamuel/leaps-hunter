@@ -289,6 +289,15 @@ class RestrictedRegimeTests(unittest.TestCase):
         self.assertEqual(r.score_threshold, 80)
         self.assertEqual(r.kelly_multiplier, 0.125)
 
+    def test_carried_cape_component_replaces_the_percentile_test(self):
+        # All CAPE sources down: macro-refresh passes the last computed value
+        # and no history at all, and the other three components still compute.
+        history = list(range(1, 101))
+        r = compute_restricted_regime(
+            CFG, float("nan"), [], 10, history, 99, history, False, cape_gt_95pct=True)
+        self.assertTrue(r.components["cape_gt_95pct"])
+        self.assertEqual(r.R, 3)
+
     def test_threshold_flips_exactly_at_trigger_R(self):
         # Exactly 3 of 4 components -> restricted (trigger_R = 3 in config).
         r = self._run(cape_now=99, credit_now=10, real30_now=99, liquidity_contracting=False)
