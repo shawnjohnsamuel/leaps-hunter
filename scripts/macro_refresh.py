@@ -56,7 +56,7 @@ FRED_SERIES = ["BAMLH0A0HYM2", "BAA10Y", "DFII10", "DGS10", "T5YIFR", "DFII30", 
 CONTEXT_SERIES = ["SOFR", "BAMLC0A0CM", "NASDAQ100"]
 
 
-def _fetch(fn, *args, attempts: int = 3):
+def _fetch(fn, *args, attempts: int = 4):
     for i in range(attempts):
         try:
             series = fn(*args)
@@ -65,7 +65,10 @@ def _fetch(fn, *args, attempts: int = 3):
             err = "empty series"
         except Exception as e:  # network errors surface as several exception types
             err = f"{type(e).__name__}: {e}"
-        time.sleep(2 * (i + 1))
+        # FRED returns brief 404s/timeouts (RRPONTSYD 404'd three times inside
+        # 12 seconds on 2026-12-10, then answered), so back off 5/20/45s.
+        if i < attempts - 1:
+            time.sleep(5 * (i + 1) ** 2)
     raise RuntimeError(f"{fn.__name__}{args}: {err}")
 
 
