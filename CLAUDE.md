@@ -18,7 +18,9 @@ of this boundary.
   from this repo's `main` on weekdays at 09, 12 and 14 UTC and on Sundays at 10 and 13 UTC.
   It writes `state/macro-latest.json` (gate states plus `readings`: the values behind each
   gate) and the NTM fields in `state/watchlist.json`. It posts a plain-language macro
-  snapshot to Slack #leaps-hunter, and an alert if the day's last slot fails.
+  snapshot to Slack #leaps-hunter, and an alert if the day's last slot fails. Then it runs
+  `scripts/publish_macro.py` and pushes `public-data/macro.json` (allowlisted readings and
+  lamps) to this repo's `main`, which redeploys the `/macro` page (ADR 0025).
 - **Daily Stage B screen** is a cloud routine that runs weekdays at 15:15 UTC.
   **Weekly Stage A review** is a cloud routine that runs Sundays at 15:15 UTC. Both clone both
   repos, use Robinhood read-only, push results to the data repo, and DM the full write-up in

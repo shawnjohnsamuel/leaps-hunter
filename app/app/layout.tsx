@@ -17,17 +17,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-zinc-950 font-sans text-zinc-200">
         <nav className="border-b border-zinc-800/80">
-          <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-            <Link href="/" className="font-bold text-zinc-100">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-4 sm:px-6">
+            <Link href="/" className="whitespace-nowrap font-bold text-zinc-100">
               Take the <span className="text-emerald-400">LEAP</span>
             </Link>
-            <div className="-my-2 flex gap-3 text-sm text-zinc-400">
-              <Link href="/dashboard" className="rounded-md px-2 py-2 hover:text-zinc-100">
+            <div className="-my-2 flex gap-0.5 text-sm text-zinc-400 sm:gap-3">
+              <Link href="/dashboard" className="rounded-md px-1.5 py-2 hover:text-zinc-100 sm:px-2">
                 Dashboard
+              </Link>
+              <Link href="/macro" className="rounded-md px-1.5 py-2 hover:text-zinc-100 sm:px-2">
+                Macro
               </Link>
               <a
                 href="https://github.com/shawnjohnsamuel/leaps-hunter"
-                className="rounded-md px-2 py-2 hover:text-zinc-100"
+                className="rounded-md px-1.5 py-2 hover:text-zinc-100 sm:px-2"
               >
                 Methodology
               </a>

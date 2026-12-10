@@ -39,9 +39,34 @@ jobs:
                         "result","macro","candidates_examined","candidates_clearing_gates",
                         "candidates","nearest_misses","gates_summary","notable_finding"}
 
+          # The macro dashboard file (scripts/publish_macro.py, ADR 0025): public
+          # FRED/Shiller readings and the R throttle, checked down to each card.
+          ALLOWED_MACRO = {"schema_version","kind","disclaimer","date","as_of",
+                           "framework_version","regime","hard_gate_active","sources_ok","groups"}
+          ALLOWED_MACRO_REGIME = {"R","max","trigger_R","restricted","score_threshold","kelly_multiplier"}
+          ALLOWED_MACRO_CARD = {"id","label","display","date","percentile","history_from","status",
+                                "counts_toward_R","rule","detail"}
+
+          def check_macro(f, doc):
+              errs = []
+              if doc.get("schema_version") != 1:
+                  errs.append(f"unrecognized schema_version {doc.get('schema_version')!r}")
+              errs += [f"non-allowlisted key {k!r}" for k in set(doc) - ALLOWED_MACRO]
+              errs += [f"non-allowlisted regime key {k!r}" for k in set(doc.get("regime") or {}) - ALLOWED_MACRO_REGIME]
+              for g in doc.get("groups") or []:
+                  errs += [f"non-allowlisted group key {k!r}" for k in set(g) - {"name", "cards"}]
+                  for c in g.get("cards") or []:
+                      errs += [f"card {c.get('id')!r}: non-allowlisted key {k!r}" for k in set(c) - ALLOWED_MACRO_CARD]
+              for e in errs:
+                  print(f"::error::{f}: {e}")
+              return bool(errs)
+
           bad = False
           for f in glob.glob("public-data/**/*.json", recursive=True):
               doc = json.load(open(f))
+              if doc.get("kind") == "public-macro":
+                  bad |= check_macro(f, doc)
+                  continue
               version = doc.get("schema_version")
               allowed = ALLOWED_V1 if version == 1 else ALLOWED_V2 if version == 2 else None
               if allowed is None:
