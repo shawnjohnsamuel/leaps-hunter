@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "kind": "public-macro",
+  "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
+  "date": "2026-12-09",
+  "as_of": "2026-12-08",
+  "framework_version": "7.0",
+  "regime": {
+    "R": 3,
+    "max": 4,
+    "trigger_R": 3,
+    "restricted": true,
+    "score_threshold": 80,
+    "kelly_multiplier": 0.125
+  },
+  "hard_gate_active": false,
+  "sources_ok": true,
+  "groups": [
+    {
+      "name": "Valuation",
+      "cards": [
+        {
+          "id": "cape",
+          "label": "Shiller CAPE",
+          "display": "38.3",
+          "date": "2026-12-01",
+          "percentile": 97.8,
+          "history_from": "1881-01-01",
+          "status": "stressed",
+          "counts_toward_R": true,
+          "rule": "Counts toward R above the 95th percentile",
+          "detail": null
+        },
+        {
+          "id": "real_30y",
+          "label": "Real 30-year yield",
+          "display": "3.24%",
+          "date": "2026-12-08",
+          "percentile": 99.4,
+          "history_from": "2010-02-22",
+          "status": "stressed",
+          "counts_toward_R": true,
+          "rule": "Counts toward R above the 90th percentile",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "Credit",
+      "cards": [
+        {
+          "id": "baa10y_spread",
+          "label": "BAA–10Y spread",
+          "display": "1.55 pts",
+          "date": "2026-12-08",
+          "percentile": 8.8,
+          "history_from": "1986-01-02",
+          "status": "stressed",
+          "counts_toward_R": true,
+          "rule": "Counts toward R below the 20th percentile (credit priced for perfection)",
+          "detail": null
+        },
+        {
+          "id": "hy_oas",
+          "label": "High-yield OAS",
+          "display": "360 bp",
+          "date": "2026-12-08",
+          "percentile": 94.4,
+          "history_from": "2023-12-11",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Credit-stress gate input: fires at 550 bp, or +150 bp in 20 days above 450 bp",
+          "detail": "20-day change +30 bp"
+        },
+        {
+          "id": "credit_stress",
+          "label": "Credit-stress gate",
+          "display": "Inactive",
+          "date": "2026-12-08",
+          "percentile": null,
+          "history_from": null,
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Hard gate: no new entries while active",
+          "detail": "Checked through 2026-12-08"
+        }
+      ]
+    },
+    {
+      "name": "Rates & inflation",
+      "cards": [
+        {
+          "id": "nominal_10y",
+          "label": "10-year Treasury",
+          "display": "5.01%",
+          "date": "2026-12-08",
+          "percentile": 46.3,
+          "history_from": "1962-01-02",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Inflation-shock gate input: fires when this rises 35 bp in 10 days (with the other two)",
+          "detail": "10-day change +9 bp"
+        },
+        {
+          "id": "real_10y",
+          "label": "Real 10-year yield",
+          "display": "2.88%",
+          "date": "2026-12-08",
+          "percentile": 99.3,
+          "history_from": "2003-01-02",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Inflation-shock gate input: fires when this rises 40 bp in 10 days (with the other two)",
+          "detail": "10-day change +9 bp"
+        },
+        {
+          "id": "breakeven_5y5y",
+          "label": "5y5y breakeven",
+          "display": "2.08%",
+          "date": "2026-12-09",
+          "percentile": 23.7,
+          "history_from": "2003-01-02",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Inflation-shock gate input: fires when this rises 20 bp in 10 days (with the other two)",
+          "detail": "10-day change -5 bp"
+        },
+        {
+          "id": "inflation_duration_shock",
+          "label": "Inflation-shock gate",
+          "display": "Inactive",
+          "date": "2026-12-08",
+          "percentile": null,
+          "history_from": null,
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Hard gate: no new entries while active",
+          "detail": "Checked through 2026-12-08"
+        }
+      ]
+    },
+    {
+      "name": "Liquidity",
+      "cards": [
+        {
+          "id": "net_liquidity",
+          "label": "Fed net liquidity",
+          "display": "$5,774 bn",
+          "date": "2026-12-02",
+          "percentile": 77.2,
+          "history_from": "2003-02-12",
+          "status": "neutral",
+          "counts_toward_R": false,
+          "rule": "Counts toward R when lower than 13 weeks ago (balance sheet − TGA − RRP)",
+          "detail": "13-week change 6 bn"
+        }
+      ]
+    },
+    {
+      "name": "Context",
+      "cards": [
+        {
+          "id": "sofr",
+          "label": "SOFR",
+          "display": "3.91%",
+          "date": "2026-12-08",
+          "percentile": 64.5,
+          "history_from": "2018-04-03",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Context only: overnight funding rate",
+          "detail": null
+        },
+        {
+          "id": "ig_oas",
+          "label": "Investment-grade OAS",
+          "display": "95 bp",
+          "date": "2026-12-08",
+          "percentile": 79.2,
+          "history_from": "2023-12-11",
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Context only: big-tech borrowing cost; amber above the 80th percentile",
+          "detail": null
+        },
+        {
+          "id": "ndx_200d",
+          "label": "Nasdaq-100 vs 200-day",
+          "display": "-5.3%",
+          "date": "2026-12-08",
+          "percentile": null,
+          "history_from": null,
+          "status": "warning",
+          "counts_toward_R": null,
+          "rule": "Context only: amber below the 200-day average, red 10% below",
+          "detail": "Index 26,691"
+        },
+        {
+          "id": "ndx_rsi",
+          "label": "Nasdaq-100 RSI (14)",
+          "display": "44",
+          "date": "2026-12-08",
+          "percentile": null,
+          "history_from": null,
+          "status": "neutral",
+          "counts_toward_R": null,
+          "rule": "Context only: amber above 70 or below 30",
+          "detail": null
+        }
+      ]
+    }
+  ]
+}

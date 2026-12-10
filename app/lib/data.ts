@@ -133,3 +133,49 @@ export const DISCLAIMER_LONG =
   "not reflect real trading (no slippage, assignment, or taxes) and past results never " +
   "guarantee future returns. Do your own research and consult a licensed professional " +
   "before making any investment decision.";
+
+// ---------------------------------------------------------------------------
+// Macro dashboard (public-data/macro.json, written by scripts/publish_macro.py
+// from the private macro state after each refresh; ADR 0025). Public market
+// data plus the R throttle; the lamp for each card is decided by the script.
+// ---------------------------------------------------------------------------
+export type MacroStatus = "neutral" | "warning" | "stressed";
+
+export type MacroCard = {
+  id: string;
+  label: string;
+  display: string;
+  date: string | null;
+  percentile: number | null;
+  history_from: string | null;
+  status: MacroStatus;
+  counts_toward_R: boolean | null;
+  rule: string;
+  detail: string | null;
+};
+
+export type PublicMacro = {
+  schema_version: 1;
+  kind: "public-macro";
+  disclaimer: string;
+  date: string;
+  as_of: string;
+  framework_version: string | null;
+  regime: {
+    R: number;
+    max: number;
+    trigger_R: number;
+    restricted: boolean;
+    score_threshold: number;
+    kelly_multiplier: number;
+  };
+  hard_gate_active: boolean;
+  sources_ok: boolean;
+  groups: { name: string; cards: MacroCard[] }[];
+};
+
+export function getMacro(): PublicMacro | null {
+  const p = path.join(DATA_DIR, "macro.json");
+  if (!fs.existsSync(p)) return null;
+  return JSON.parse(fs.readFileSync(p, "utf8")) as PublicMacro;
+}

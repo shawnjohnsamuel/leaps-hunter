@@ -105,7 +105,8 @@ def _context_readings() -> tuple[dict, list[str]]:
                                 "vs_200dma_pct": round((v / sma200 - 1) * 100, 2) if sma200 else None,
                                 "rsi14": _rsi(closes[-300:])}
         else:
-            out[sid.lower()] = {"value": v, "date": d}
+            out[sid.lower()] = {"value": v, "date": d, "percentile": _pct([x for _, x in series], v),
+                                "history_from": series[0][0]}
     return out, errors
 
 
@@ -148,7 +149,8 @@ def refresh_macro(data: Path, cfg: dict, today: str) -> tuple[dict, list[str]]:
         cape, cape_source, cape_skipped = sources.fetch_cape_series_with_source()
         cape_values = [v for _, v in cape]
         cape_reading = {"value": cape[-1][1], "date": cape[-1][0],
-                        "percentile": _pct(cape_values, cape[-1][1]), "source": cape_source}
+                        "percentile": _pct(cape_values, cape[-1][1]), "history_from": cape[0][0],
+                        "source": cape_source}
         cape_override, cape_date = None, cape[-1][0]
         cape_line = f"CAPE {cape[-1][1]} from {cape_source}" + (
             f" (fell back: {'; '.join(cape_skipped)})" if cape_skipped else "")
@@ -208,21 +210,35 @@ def refresh_macro(data: Path, cfg: dict, today: str) -> tuple[dict, list[str]]:
         return {"value": v, "date": d}
 
     def _ranked(sid):
-        return {**_last(sid), "percentile": _pct([v for _, v in fred[sid]], fred[sid][-1][1])}
+        return {**_last(sid), "percentile": _pct([v for _, v in fred[sid]], fred[sid][-1][1]),
+                "history_from": fred[sid][0][0]}
 
+    def _moved(sid, lookback):
+        # The gates' own windows: HY OAS over 20 observations, the three
+        # inflation-shock series over 10, each within its own series.
+        s = fred[sid]
+        bp = round((s[-1][1] - s[-1 - lookback][1]) * 100, 1) if len(s) > lookback else None
+        return {**_ranked(sid), f"change_{lookback}d_bp": bp}
+
+    liq_now, liq_then = liquidity[-1][1], (liquidity[-14][1] if len(liquidity) > 13 else None)
     context, context_errors = _context_readings()
     m["readings"] = {
         "note": ("Values behind each gate, written by scripts/macro_refresh.py. Percentiles are "
-                 "against each series' full FRED/Shiller history. `context` is informational: no "
-                 "gate reads it."),
+                 "against each series' full FRED/Shiller history, which starts at history_from (FRED "
+                 "caps the ICE BofA spreads at about 3 years). change_Nd_bp is the move over "
+                 "the gate's own window in basis points. `context` is informational: no gate "
+                 "reads it."),
         "cape": cape_reading,
         "baa10y_spread": _ranked("BAA10Y"),
         "real_30y": _ranked("DFII30"),
-        "hy_oas": _last("BAMLH0A0HYM2"),
-        "real_10y": _last("DFII10"),
-        "nominal_10y": _last("DGS10"),
-        "breakeven_5y5y": _last("T5YIFR"),
-        "net_liquidity_bn": {"value": round(liquidity[-1][1] / 1000, 1), "date": liquidity[-1][0],
+        "hy_oas": _moved("BAMLH0A0HYM2", 20),
+        "real_10y": _moved("DFII10", 10),
+        "nominal_10y": _moved("DGS10", 10),
+        "breakeven_5y5y": _moved("T5YIFR", 10),
+        "net_liquidity_bn": {"value": round(liq_now / 1000, 1), "date": liquidity[-1][0],
+                             "percentile": _pct([v for _, v in liquidity], liq_now),
+                             "history_from": liquidity[0][0],
+                             "change_13w_bn": round((liq_now - liq_then) / 1000, 1) if liq_then else None,
                              "contracting": rr.components["net_liquidity_contracting"]},
         "context": context,
     }

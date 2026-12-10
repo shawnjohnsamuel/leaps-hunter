@@ -78,3 +78,23 @@ class RsiTests(unittest.TestCase):
 
     def test_too_short_is_none(self):
         self.assertIsNone(mr._rsi([1.0] * 10))
+
+
+class ReadingsTests(unittest.TestCase):
+    def test_gate_inputs_carry_percentile_window_and_change(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "state").mkdir()
+        (d / "state" / "macro-latest.json").write_text(json.dumps(_state()))
+        cape = [(dt, 20 + i / 10) for i, (dt, _) in enumerate(_daily(300))]
+        with mock.patch.object(mr.sources, "fetch_fred_series", side_effect=_fake_fred), \
+             mock.patch.object(mr.sources, "fetch_cape_series_with_source", return_value=(cape, "multpl", [])), \
+             mock.patch.object(mr.time, "sleep"):
+            mr.refresh_macro(d, CFG, "2026-12-09")
+        rd = json.loads((d / "state" / "macro-latest.json").read_text())["readings"]
+        # _fake_fred rises 0.01 a day, so 20 observations back is 20 bp lower
+        self.assertAlmostEqual(rd["hy_oas"]["change_20d_bp"], 20.0)
+        self.assertAlmostEqual(rd["nominal_10y"]["change_10d_bp"], 10.0)
+        for k in ("cape", "baa10y_spread", "hy_oas", "real_10y", "breakeven_5y5y", "net_liquidity_bn"):
+            self.assertIn("percentile", rd[k], k)
+            self.assertIn("history_from", rd[k], k)
+        self.assertIn("change_13w_bn", rd["net_liquidity_bn"])
