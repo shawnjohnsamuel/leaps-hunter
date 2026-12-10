@@ -88,18 +88,75 @@ def _parse_multpl_cape(html: str) -> list[tuple[str, float]]:
     return sorted(out)
 
 
+MULTPL_CAPE_URL = "https://www.multpl.com/shiller-pe/table/by-month"
+
+# Mirrors of Robert Shiller's own monthly dataset (the source multpl.com and
+# everyone else ultimately derive CAPE from), republished as plain CSV with ISO
+# dates and a PE10 column. Added 2026-12-09 after multpl.com refused every
+# connection from 2026-11-24 on: one scraped HTML page was the only CAPE source,
+# so its outage froze the whole macro refresh for 17 days. Cross-checked that
+# day: this CSV's Nov-2026 PE10 is 38.37, Finimize's independent reading 38.4.
+SHILLER_CAPE_MIRRORS = (
+    ("shiller-csv (github datasets)",
+     "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv"),
+    ("shiller-csv (datahub)", "https://datahub.io/core/s-and-p-500/_r/-/data/data.csv"),
+)
+
+# A real CAPE history runs back to 1881; anything this short is an error page
+# or a truncated download, never a series to compute a percentile against.
+_MIN_CAPE_ROWS = 120
+
+
+def _parse_shiller_csv_cape(text: str) -> list[tuple[str, float]]:
+    """(date, PE10) pairs, oldest first, from the datasets/s-and-p-500 CSV.
+    Rows before 1881 have no PE10 (it needs ten years of earnings) and are
+    skipped, as are blank or malformed cells."""
+    out = []
+    for row in csv.DictReader(io.StringIO(text)):
+        d, v = (row.get("Date") or "").strip(), (row.get("PE10") or "").strip()
+        if not d or not v:
+            continue
+        try:
+            out.append((date.fromisoformat(d).isoformat(), float(v)))
+        except ValueError:
+            continue
+    return sorted(out)
+
+
+def fetch_cape_series_with_source() -> tuple[list[tuple[str, float]], str, list[str]]:
+    """(series, source name, errors from sources tried first). Tries
+    multpl.com, then each Shiller CSV mirror, and returns the first series
+    long enough to be real. Raises RuntimeError naming every failure when all
+    of them fail, so the caller decides whether that is fatal."""
+    attempts = [("multpl", lambda: _parse_multpl_cape(_get(MULTPL_CAPE_URL)))] + [
+        (name, lambda url=url: _parse_shiller_csv_cape(_get(url)))
+        for name, url in SHILLER_CAPE_MIRRORS
+    ]
+    errors: list[str] = []
+    for name, fetch in attempts:
+        try:
+            series = fetch()
+        except Exception as e:  # network errors surface as several exception types
+            errors.append(f"{name}: {type(e).__name__}: {e}")
+            continue
+        if len(series) >= _MIN_CAPE_ROWS:
+            return series, name, errors
+        errors.append(f"{name}: only {len(series)} rows")
+    raise RuntimeError("every CAPE source failed: " + "; ".join(errors))
+
+
 def fetch_cape_series() -> list[tuple[str, float]]:
     """(date, CAPE) pairs, ISO dates oldest first, Shiller series back to 1871.
-    Feeds §6.2's cape_gt_95pct percentile component.
+    Feeds §6.2's cape_gt_95pct percentile component. Tries each source in
+    `fetch_cape_series_with_source` order.
 
     multpl.com serves display dates ("Sep 2, 2026") newest first; this
     normalises both to match `fetch_fred_series` so every macro series a
     caller holds has one shape. ADR 0018's `engine.macro.stale_sources` takes
-    ISO dates, so the CAPE row used to need an ad-hoc conversion at the call
-    site — the 2026-09-21 refresh did it in a scratch script. `series[-1][0]`
-    is now the latest observation date here exactly as it is for FRED.
+    ISO dates, so `series[-1][0]` is the latest observation date here exactly
+    as it is for FRED.
     """
-    return _parse_multpl_cape(_get("https://www.multpl.com/shiller-pe/table/by-month"))
+    return fetch_cape_series_with_source()[0]
 
 
 # ----------------------------------------------------- Alpha Vantage -----

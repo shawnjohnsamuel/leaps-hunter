@@ -12,6 +12,8 @@ from engine.macro import stale_sources
 from engine.sources import (
     _parse_fred_csv,
     _parse_multpl_cape,
+    _parse_shiller_csv_cape,
+    fetch_cape_series_with_source,
     compute_ntm_eps_revision,
     fetch_av_earnings_estimates,
     fetch_fred_series,
@@ -229,3 +231,59 @@ class RequestHeaderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+SHILLER_CSV_FIXTURE = (
+    "Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate,Real Price,Real Dividend,Real Earnings,PE10\n"
+    "1871-01-01,4.44,0.26,0.4,12.46,5.32,120.38,7.05,10.85,\n"
+    "2026-11-01,7390.204,,,337.8,4.97,7393.33,,,38.37\n"
+    "2026-10-01,7726.69,,,337.51,5.13,7736.5,,,40.27\n"
+    "2026-12-01,7405.98,,,337.94,5.07,7405.98,,,38.33\n"
+)
+
+
+class ShillerCsvCapeTests(unittest.TestCase):
+    # Captured 2026-12-09 from raw.githubusercontent.com/datasets/s-and-p-500.
+    def test_blank_pe10_rows_skipped_and_sorted_oldest_first(self):
+        self.assertEqual(
+            _parse_shiller_csv_cape(SHILLER_CSV_FIXTURE),
+            [("2026-10-01", 40.27), ("2026-11-01", 38.37), ("2026-12-01", 38.33)],
+        )
+
+
+class CapeFallbackTests(unittest.TestCase):
+    """multpl.com refused every connection from 2026-11-24, and with it as the
+    only source the whole macro refresh wrote nothing for 17 days."""
+
+    def _long_csv(self):
+        rows = "".join(f"{1900 + i // 12}-{i % 12 + 1:02d}-01,,,,,,,,,{20 + i / 100}\n" for i in range(200))
+        return "Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate,Real Price,Real Dividend,Real Earnings,PE10\n" + rows
+
+    def test_falls_back_to_shiller_csv_when_multpl_refuses(self):
+        def fake_get(url, headers=None):
+            if "multpl" in url:
+                raise OSError("Connection refused")
+            return self._long_csv()
+
+        with mock.patch("engine.sources._get", side_effect=fake_get):
+            series, source, errors = fetch_cape_series_with_source()
+        self.assertEqual(len(series), 200)
+        self.assertIn("github", source)
+        self.assertTrue(errors and errors[0].startswith("multpl: OSError"))
+
+    def test_a_short_series_is_not_accepted(self):
+        def fake_get(url, headers=None):
+            if "multpl" in url:
+                return "<table><tr><td>Sep 2, 2026</td><td>41.93</td></tr></table>"
+            return self._long_csv()
+
+        with mock.patch("engine.sources._get", side_effect=fake_get):
+            _, source, errors = fetch_cape_series_with_source()
+        self.assertIn("github", source)
+        self.assertIn("multpl: only 1 rows", errors)
+
+    def test_raises_naming_every_source_when_all_fail(self):
+        with mock.patch("engine.sources._get", side_effect=OSError("down")):
+            with self.assertRaises(RuntimeError) as ctx:
+                fetch_cape_series_with_source()
+        self.assertEqual(str(ctx.exception).count("OSError"), 3)

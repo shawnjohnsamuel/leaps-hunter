@@ -493,14 +493,23 @@ def compute_restricted_regime(
     real30_now: float,
     real30_history: Sequence[float],
     liquidity_contracting: bool,
+    cape_gt_95pct: bool | None = None,
 ) -> RestrictedRegimeResult:
     """§6.2: R = sum of four 0/1 components. `credit_now`/`credit_history`
     should be BAA10Y, not the HY OAS series used by the §6.1 gate — FRED
     caps ICE BofA history at ~3 years regardless of an API key (confirmed
     2026-09-03), which is too short to support a 20th-percentile claim
-    (ADR 0011)."""
+    (ADR 0011).
+
+    `cape_gt_95pct`, when given, replaces the CAPE percentile test: macro-refresh
+    passes the last computed value when every CAPE source is down, so a monthly
+    series' outage carries the component forward instead of freezing the whole
+    refresh (2026-12-09). `stale_sources` still ages the carried CAPE date, so a
+    long outage is flagged on CAPE's own 45-day limit."""
+    if cape_gt_95pct is None:
+        cape_gt_95pct = percentile_rank(cape_history, cape_now) > 95
     components = {
-        "cape_gt_95pct": percentile_rank(cape_history, cape_now) > 95,
+        "cape_gt_95pct": cape_gt_95pct,
         "hy_oas_lt_20pct": percentile_rank(credit_history, credit_now) < 20,
         "real_30y_gt_90pct": percentile_rank(real30_history, real30_now) > 90,
         "net_liquidity_contracting": liquidity_contracting,
