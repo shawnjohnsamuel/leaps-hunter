@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "as_of": "2026-12-08",
   "framework_version": "7.0",
   "regime": {
@@ -63,26 +63,26 @@
         {
           "id": "hy_oas",
           "label": "High-yield OAS",
-          "display": "360 bp",
-          "date": "2026-12-08",
-          "percentile": 94.4,
+          "display": "365 bp",
+          "date": "2026-12-09",
+          "percentile": 95.3,
           "history_from": "2023-12-11",
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Credit-stress gate input: fires at 550 bp, or +150 bp in 20 days above 450 bp",
-          "detail": "20-day change +30 bp"
+          "detail": "20-day change +35 bp"
         },
         {
           "id": "credit_stress",
           "label": "Credit-stress gate",
           "display": "Inactive",
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Hard gate: no new entries while active",
-          "detail": "Checked through 2026-12-08"
+          "detail": "Checked through 2026-12-09"
         }
       ]
     },
@@ -152,7 +152,7 @@
           "status": "neutral",
           "counts_toward_R": false,
           "rule": "Counts toward R when lower than 13 weeks ago (balance sheet − TGA − RRP)",
-          "detail": "13-week change 6 bn"
+          "detail": "13-week change +6 bn"
         }
       ]
     },
@@ -163,7 +163,7 @@
           "id": "sofr",
           "label": "SOFR",
           "display": "3.91%",
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "percentile": 64.5,
           "history_from": "2018-04-03",
           "status": "neutral",
@@ -175,8 +175,8 @@
           "id": "ig_oas",
           "label": "Investment-grade OAS",
           "display": "95 bp",
-          "date": "2026-12-08",
-          "percentile": 79.2,
+          "date": "2026-12-09",
+          "percentile": 79.1,
           "history_from": "2023-12-11",
           "status": "neutral",
           "counts_toward_R": null,
@@ -186,20 +186,20 @@
         {
           "id": "ndx_200d",
           "label": "Nasdaq-100 vs 200-day",
-          "display": "-5.3%",
-          "date": "2026-12-08",
+          "display": "-4.7%",
+          "date": "2026-12-09",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "rule": "Context only: amber below the 200-day average, red 10% below",
-          "detail": "Index 26,691"
+          "detail": "Index 26,852"
         },
         {
           "id": "ndx_rsi",
           "label": "Nasdaq-100 RSI (14)",
-          "display": "44",
-          "date": "2026-12-08",
+          "display": "46",
+          "date": "2026-12-09",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
