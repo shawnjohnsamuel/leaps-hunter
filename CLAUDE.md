@@ -42,6 +42,6 @@ Claude chats, such as the claude.ai Stocks & Crypto project, can't see either re
   live until it merges.
 - Routine prompts are also edited from other sessions. Always GET the current prompt and
   merge into it; never overwrite it from a remembered copy.
-- Macro data sources: FRED (keyless, send no custom User-Agent), CAPE from multpl.com, then
-  Shiller's CSV mirrors (`engine/sources.py`), and Alpha Vantage for NTM (25 calls a day on
+- Macro data sources: FRED (keyless, send no custom User-Agent), CAPE from Shiller's CSV mirrors,
+  with multpl.com as the last fallback (`engine/sources.py`), and Alpha Vantage for NTM (25 calls a day on
   the free tier).

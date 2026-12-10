@@ -96,6 +96,13 @@ MULTPL_CAPE_URL = "https://www.multpl.com/shiller-pe/table/by-month"
 # connection from 2026-11-24 on: one scraped HTML page was the only CAPE source,
 # so its outage froze the whole macro refresh for 17 days. Cross-checked that
 # day: this CSV's Nov-2026 PE10 is 38.37, Finimize's independent reading 38.4.
+#
+# These are the PRIMARY source since 2026-12-10, and multpl.com is last. Shiller's
+# series is the definition of CAPE; multpl computes its own current-month value
+# from live price and estimated earnings and runs ~1.5 points higher (41.9 vs
+# 40.3, Sep 2026), so trying it first made the series jump whenever it came and
+# went. Shiller's own ie_data.xls (shillerdata.com) is not used directly: it is
+# legacy .xls behind a versioned blob URL and would need a non-stdlib reader.
 SHILLER_CAPE_MIRRORS = (
     ("shiller-csv (github datasets)",
      "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv"),
@@ -124,14 +131,14 @@ def _parse_shiller_csv_cape(text: str) -> list[tuple[str, float]]:
 
 
 def fetch_cape_series_with_source() -> tuple[list[tuple[str, float]], str, list[str]]:
-    """(series, source name, errors from sources tried first). Tries
-    multpl.com, then each Shiller CSV mirror, and returns the first series
-    long enough to be real. Raises RuntimeError naming every failure when all
-    of them fail, so the caller decides whether that is fatal."""
-    attempts = [("multpl", lambda: _parse_multpl_cape(_get(MULTPL_CAPE_URL)))] + [
+    """(series, source name, errors from sources tried first). Tries each
+    Shiller CSV mirror, then multpl.com, and returns the first series long
+    enough to be real. Raises RuntimeError naming every failure when all of
+    them fail, so the caller decides whether that is fatal."""
+    attempts = [
         (name, lambda url=url: _parse_shiller_csv_cape(_get(url)))
         for name, url in SHILLER_CAPE_MIRRORS
-    ]
+    ] + [("multpl", lambda: _parse_multpl_cape(_get(MULTPL_CAPE_URL)))]
     errors: list[str] = []
     for name, fetch in attempts:
         try:
@@ -150,8 +157,8 @@ def fetch_cape_series() -> list[tuple[str, float]]:
     Feeds §6.2's cape_gt_95pct percentile component. Tries each source in
     `fetch_cape_series_with_source` order.
 
-    multpl.com serves display dates ("Sep 2, 2026") newest first; this
-    normalises both to match `fetch_fred_series` so every macro series a
+    multpl.com (the last fallback) serves display dates ("Sep 2, 2026")
+    newest first; this normalises both to match `fetch_fred_series` so every macro series a
     caller holds has one shape. ADR 0018's `engine.macro.stale_sources` takes
     ISO dates, so `series[-1][0]` is the latest observation date here exactly
     as it is for FRED.

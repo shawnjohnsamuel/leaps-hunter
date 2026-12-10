@@ -252,35 +252,66 @@ class ShillerCsvCapeTests(unittest.TestCase):
 
 
 class CapeFallbackTests(unittest.TestCase):
-    """multpl.com refused every connection from 2026-11-24, and with it as the
-    only source the whole macro refresh wrote nothing for 17 days."""
+    """Shiller's CSV mirrors first, multpl.com last (2026-12-10). multpl.com
+    refused every connection from 2026-11-24, and as the only source it froze
+    the whole macro refresh for 17 days."""
+
+    HEADER = ("Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate,"
+              "Real Price,Real Dividend,Real Earnings,PE10\n")
 
     def _long_csv(self):
-        rows = "".join(f"{1900 + i // 12}-{i % 12 + 1:02d}-01,,,,,,,,,{20 + i / 100}\n" for i in range(200))
-        return "Date,SP500,Dividend,Earnings,Consumer Price Index,Long Interest Rate,Real Price,Real Dividend,Real Earnings,PE10\n" + rows
+        return self.HEADER + "".join(
+            f"{1900 + i // 12}-{i % 12 + 1:02d}-01,,,,,,,,,{20 + i / 100}\n" for i in range(200))
 
-    def test_falls_back_to_shiller_csv_when_multpl_refuses(self):
+    def _long_multpl(self):
+        months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        cells = "".join(f"<tr><td>{months[i % 12]} 1, {1900 + i // 12}</td><td>{30 + i / 100}</td></tr>"
+                        for i in range(200))
+        return f"<table>{cells}</table>"
+
+    def _run(self, responses):
+        """responses: substring of URL -> text, or an exception to raise."""
+        calls = []
+
         def fake_get(url, headers=None):
-            if "multpl" in url:
-                raise OSError("Connection refused")
-            return self._long_csv()
+            calls.append(url)
+            for key, value in responses.items():
+                if key in url:
+                    if isinstance(value, Exception):
+                        raise value
+                    return value
+            raise AssertionError(f"unexpected URL {url}")
 
         with mock.patch("engine.sources._get", side_effect=fake_get):
-            series, source, errors = fetch_cape_series_with_source()
-        self.assertEqual(len(series), 200)
+            result = fetch_cape_series_with_source()
+        return result, calls
+
+    def test_shiller_github_mirror_is_primary_and_multpl_is_not_called(self):
+        (series, source, errors), calls = self._run({"githubusercontent": self._long_csv()})
         self.assertIn("github", source)
-        self.assertTrue(errors and errors[0].startswith("multpl: OSError"))
+        self.assertEqual(errors, [])
+        self.assertEqual(len(calls), 1)
+
+    def test_datahub_mirror_when_github_fails(self):
+        (_, source, errors), _ = self._run(
+            {"githubusercontent": OSError("down"), "datahub": self._long_csv()})
+        self.assertIn("datahub", source)
+        self.assertTrue(errors[0].startswith("shiller-csv (github datasets): OSError"))
+
+    def test_multpl_is_the_last_resort(self):
+        (series, source, errors), _ = self._run(
+            {"githubusercontent": OSError("down"), "datahub": OSError("down"),
+             "multpl": self._long_multpl()})
+        self.assertEqual(source, "multpl")
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(len(series), 200)
 
     def test_a_short_series_is_not_accepted(self):
-        def fake_get(url, headers=None):
-            if "multpl" in url:
-                return "<table><tr><td>Sep 2, 2026</td><td>41.93</td></tr></table>"
-            return self._long_csv()
-
-        with mock.patch("engine.sources._get", side_effect=fake_get):
-            _, source, errors = fetch_cape_series_with_source()
-        self.assertIn("github", source)
-        self.assertIn("multpl: only 1 rows", errors)
+        short = self.HEADER + "2026-12-01,,,,,,,,,38.33\n"
+        (_, source, errors), _ = self._run(
+            {"githubusercontent": short, "datahub": self._long_csv()})
+        self.assertIn("datahub", source)
+        self.assertIn("shiller-csv (github datasets): only 1 rows", errors)
 
     def test_raises_naming_every_source_when_all_fail(self):
         with mock.patch("engine.sources._get", side_effect=OSError("down")):
