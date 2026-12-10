@@ -140,6 +140,13 @@ is an allowlist and copies neither block.
 A watchlist entry admitted from the feed carries `admitted_via: "screener_feed"` and
 `feed_sources`.
 
+**Inbox (ADR 0026).** The weekly record carries an `inbox` list: one entry per Slack INBOX post
+read, with `ts`, `type`, `tickers`, `claim`, `verified` and `outcome` (`used_as_evidence`,
+`refresh_forced`, `admitted`, `rejected`, `unverified`, `not_applicable`, `for_user`), plus a
+`note`. The daily record carries `inbox_risk`, a list of `{ts, tickers, claim}` for the `[risk]`
+posts it reported. Both hold the user's own notes, and the public sanitizer's allowlist copies
+neither. A watchlist entry admitted from the inbox carries `admitted_via: "inbox"`.
+
 ## Reader contracts
 
 - **`bench-check`** (Phase 5): reads `state/watchlist.json` and `state/macro-latest.json` to
