@@ -21,13 +21,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/" className="font-bold text-zinc-100">
               Take the <span className="text-emerald-400">LEAP</span>
             </Link>
-            <div className="flex gap-5 text-sm text-zinc-400">
-              <Link href="/dashboard" className="hover:text-zinc-100">
+            <div className="-my-2 flex gap-3 text-sm text-zinc-400">
+              <Link href="/dashboard" className="rounded-md px-2 py-2 hover:text-zinc-100">
                 Dashboard
               </Link>
               <a
                 href="https://github.com/shawnjohnsamuel/leaps-hunter"
-                className="hover:text-zinc-100"
+                className="rounded-md px-2 py-2 hover:text-zinc-100"
               >
                 Methodology
               </a>
