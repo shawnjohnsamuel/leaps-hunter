@@ -186,20 +186,20 @@
         {
           "id": "ndx_200d",
           "label": "Nasdaq-100 vs 200-day",
-          "display": "-4.7%",
-          "date": "2026-12-09",
+          "display": "-7.8%",
+          "date": "2026-12-10",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "rule": "Context only: amber below the 200-day average, red 10% below",
-          "detail": "Index 26,852"
+          "detail": "Index 25,980"
         },
         {
           "id": "ndx_rsi",
           "label": "Nasdaq-100 RSI (14)",
-          "display": "46",
-          "date": "2026-12-09",
+          "display": "40",
+          "date": "2026-12-10",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
