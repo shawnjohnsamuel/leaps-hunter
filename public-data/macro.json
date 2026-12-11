@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-10",
-  "as_of": "2026-12-08",
+  "date": "2026-12-11",
+  "as_of": "2026-12-09",
   "framework_version": "7.0",
   "regime": {
     "R": 3,
@@ -34,9 +34,9 @@
         {
           "id": "real_30y",
           "label": "Real 30-year yield",
-          "display": "3.24%",
-          "date": "2026-12-08",
-          "percentile": 99.4,
+          "display": "3.18%",
+          "date": "2026-12-09",
+          "percentile": 99.2,
           "history_from": "2010-02-22",
           "status": "stressed",
           "counts_toward_R": true,
@@ -51,9 +51,9 @@
         {
           "id": "baa10y_spread",
           "label": "BAA–10Y spread",
-          "display": "1.55 pts",
-          "date": "2026-12-08",
-          "percentile": 8.8,
+          "display": "1.57 pts",
+          "date": "2026-12-09",
+          "percentile": 10.4,
           "history_from": "1986-01-02",
           "status": "stressed",
           "counts_toward_R": true,
@@ -92,50 +92,50 @@
         {
           "id": "nominal_10y",
           "label": "10-year Treasury",
-          "display": "5.01%",
-          "date": "2026-12-08",
-          "percentile": 46.3,
+          "display": "4.92%",
+          "date": "2026-12-09",
+          "percentile": 45.3,
           "history_from": "1962-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Inflation-shock gate input: fires when this rises 35 bp in 10 days (with the other two)",
-          "detail": "10-day change +9 bp"
+          "detail": "10-day change +1 bp"
         },
         {
           "id": "real_10y",
           "label": "Real 10-year yield",
-          "display": "2.88%",
-          "date": "2026-12-08",
-          "percentile": 99.3,
+          "display": "2.81%",
+          "date": "2026-12-09",
+          "percentile": 99.1,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Inflation-shock gate input: fires when this rises 40 bp in 10 days (with the other two)",
-          "detail": "10-day change +9 bp"
+          "detail": "10-day change +2 bp"
         },
         {
           "id": "breakeven_5y5y",
           "label": "5y5y breakeven",
-          "display": "2.08%",
-          "date": "2026-12-09",
-          "percentile": 23.7,
+          "display": "2.12%",
+          "date": "2026-12-10",
+          "percentile": 26.9,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Inflation-shock gate input: fires when this rises 20 bp in 10 days (with the other two)",
-          "detail": "10-day change -5 bp"
+          "detail": "10-day change +1 bp"
         },
         {
           "id": "inflation_duration_shock",
           "label": "Inflation-shock gate",
           "display": "Inactive",
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
           "counts_toward_R": null,
           "rule": "Hard gate: no new entries while active",
-          "detail": "Checked through 2026-12-08"
+          "detail": "Checked through 2026-12-09"
         }
       ]
     },
@@ -145,14 +145,14 @@
         {
           "id": "net_liquidity",
           "label": "Fed net liquidity",
-          "display": "$5,774 bn",
-          "date": "2026-12-02",
-          "percentile": 77.2,
+          "display": "$5,875 bn",
+          "date": "2026-12-09",
+          "percentile": 81.1,
           "history_from": "2003-02-12",
           "status": "neutral",
           "counts_toward_R": false,
           "rule": "Counts toward R when lower than 13 weeks ago (balance sheet − TGA − RRP)",
-          "detail": "13-week change +6 bn"
+          "detail": "13-week change +18 bn"
         }
       ]
     },
