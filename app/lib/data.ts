@@ -144,12 +144,14 @@ export type MacroStatus = "neutral" | "warning" | "stressed";
 export type MacroCard = {
   id: string;
   label: string;
+  technical?: string | null; // the market's own name for it; optional so older files still render
   display: string;
   date: string | null;
   percentile: number | null;
   history_from: string | null;
   status: MacroStatus;
   counts_toward_R: boolean | null;
+  why?: string | null; // what the reading means, in plain words
   rule: string;
   detail: string | null;
 };
@@ -167,8 +169,11 @@ export type PublicMacro = {
     trigger_R: number;
     restricted: boolean;
     score_threshold: number;
+    score_threshold_normal?: number;
     kelly_multiplier: number;
+    size_vs_normal?: number | null;
   };
+  headline?: string;
   hard_gate_active: boolean;
   sources_ok: boolean;
   groups: { name: string; cards: MacroCard[] }[];

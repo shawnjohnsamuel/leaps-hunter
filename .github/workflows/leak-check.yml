@@ -41,11 +41,12 @@ jobs:
 
           # The macro dashboard file (scripts/publish_macro.py, ADR 0025): public
           # FRED/Shiller readings and the R throttle, checked down to each card.
-          ALLOWED_MACRO = {"schema_version","kind","disclaimer","date","as_of",
+          ALLOWED_MACRO = {"schema_version","kind","disclaimer","date","as_of","headline",
                            "framework_version","regime","hard_gate_active","sources_ok","groups"}
-          ALLOWED_MACRO_REGIME = {"R","max","trigger_R","restricted","score_threshold","kelly_multiplier"}
-          ALLOWED_MACRO_CARD = {"id","label","display","date","percentile","history_from","status",
-                                "counts_toward_R","rule","detail"}
+          ALLOWED_MACRO_REGIME = {"R","max","trigger_R","restricted","score_threshold",
+                                  "score_threshold_normal","kelly_multiplier","size_vs_normal"}
+          ALLOWED_MACRO_CARD = {"id","label","technical","display","date","percentile","history_from",
+                                "status","counts_toward_R","why","rule","detail"}
 
           def check_macro(f, doc):
               errs = []

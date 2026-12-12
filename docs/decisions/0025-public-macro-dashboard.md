@@ -51,3 +51,23 @@ the R math in TypeScript.
   the config changes the page at the next refresh.
 - The daily-screen feed (`public-data/daily/`) has not been published since 2026-09-04: no
   automation writes it. The same token can fix that later, in its own change.
+
+## Addendum (2026-12-11): plain language for retail readers
+
+The first version spoke the framework's own language (R, Kelly ×0.125, OAS, 5y5y), and one card
+read backwards to most people: the BAA–10Y spread lights red when it is *low*, because a low
+premium means complacent lenders. The publisher now also writes:
+
+- `headline`: one sentence naming the warning signs that are on and what that does to the
+  screener, built from the R components, the hard gates and the config's normal/restricted
+  Kelly ratio (restricted is half the normal size, not an eighth).
+- On each card, a plain `label` with the market's name moved to `technical`, and `why`: what
+  the reading means, worded for its current lamp.
+- In `regime`, `score_threshold_normal` and `size_vs_normal`, so the page can say "80+
+  (normally 75+), at half its usual size".
+
+The page shows percentiles as "Higher than 98% of readings since 1881", gives each card's data
+date, puts the rule behind a "How it's judged" toggle, and labels the gauge Calm / Cautious /
+Restricted. The wording describes what the screener does, not what a reader should do.
+leak-check's allowlists include the new keys. The web types mark them optional, so a file
+written by the earlier publisher still renders.

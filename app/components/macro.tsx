@@ -26,12 +26,6 @@ export function plateStatus(cards: MacroCard[]): MacroStatus {
   return FROM_SCORE[Math.round(avg)];
 }
 
-function ordinal(n: number): string {
-  const r = Math.round(n);
-  const s = r % 100 >= 11 && r % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[r % 10] ?? "th";
-  return `${r}${s}`;
-}
-
 export function Lamp({ status, className = "" }: { status: MacroStatus; className?: string }) {
   return (
     <span
@@ -121,34 +115,65 @@ function CountsTag({ counts }: { counts: boolean | null }) {
   if (counts === null) return null;
   return counts ? (
     <span className="rounded border border-red-500/40 bg-red-500/10 px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-red-300">
-      counts toward R
+      warning sign: on
     </span>
   ) : (
     <span className="rounded border border-zinc-700 px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-      not counting
+      warning sign: off
     </span>
   );
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-12-08" -> "Dec 8". Parsed by hand: a Date would shift by time zone.
+export function shortDate(iso: string | null): string | null {
+  const m = iso && /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}` : null;
+}
+
+// Percentile in words. The engine's percentile is the share of history strictly
+// below today's value, so "higher than p%"; under 50 it reads better flipped.
+export function percentileWords(pct: number, historyFrom: string | null): string {
+  const since = historyFrom ? ` since ${historyFrom.slice(0, 4)}` : "";
+  const p = Math.round(pct);
+  if (p >= 50) return `Higher than ${Math.min(p, 99)}% of readings${since}`;
+  return `Lower than ${Math.min(100 - p, 99)}% of readings${since}`;
+}
+
 export function IndicatorCard({ card }: { card: MacroCard }) {
-  const since = card.history_from ? card.history_from.slice(0, 4) : null;
+  const asOf = shortDate(card.date);
   return (
     <article className="rounded-lg border border-zinc-700/60 bg-gradient-to-b from-zinc-800/80 to-zinc-900 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_2px_6px_rgba(0,0,0,0.4)]">
       <header className="flex items-start justify-between gap-2">
-        <h3 className="text-[13px] leading-snug text-zinc-300">{card.label}</h3>
+        <div>
+          <h3 className="text-[13px] font-medium leading-snug text-zinc-200">{card.label}</h3>
+          {(card.technical || asOf) && (
+            <p className="font-mono text-[10px] leading-snug text-zinc-500">
+              {[card.technical, asOf && `as of ${asOf}`].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
         <Lamp status={card.status} className="mt-1" />
       </header>
-      <div className="mt-2 whitespace-nowrap font-mono text-2xl font-semibold tracking-tight text-zinc-50 xl:text-xl">{card.display}</div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-zinc-400">
-        {card.percentile != null && (
-          <span>
-            {ordinal(card.percentile)} pct{since && <span className="text-zinc-500"> since {since}</span>}
-          </span>
-        )}
+      <div className="mt-2 whitespace-nowrap font-mono text-2xl font-semibold tracking-tight text-zinc-50 xl:text-xl">
+        {card.display}
+      </div>
+      {card.why && <p className="mt-1.5 text-[12px] leading-snug text-zinc-300">{card.why}</p>}
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-400">
+        {card.percentile != null && <span>{percentileWords(card.percentile, card.history_from)}</span>}
         <CountsTag counts={card.counts_toward_R} />
       </div>
-      {card.detail && <p className="mt-1.5 font-mono text-[11px] text-zinc-400">{card.detail}</p>}
-      <p className="mt-1.5 text-[11px] leading-snug text-zinc-500">{card.rule}</p>
+      {card.detail && <p className="mt-1 font-mono text-[11px] text-zinc-400">{card.detail}</p>}
+      <details className="group mt-1.5 text-[11px] leading-snug text-zinc-500">
+        <summary className="cursor-pointer list-none select-none text-zinc-500 hover:text-zinc-300">
+          How it&apos;s judged{" "}
+          <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
+            ▸
+          </span>
+        </summary>
+        <p className="mt-1">{card.rule}</p>
+      </details>
     </article>
   );
 }
@@ -178,7 +203,7 @@ export function Legend() {
           </span>
         ))}
       </div>
-      <span>Each lamp = the reading against its own rule · plate = column average</span>
+      <span>Lamp = each reading against its own rule · Column color = average of its lamps</span>
     </div>
   );
 }
