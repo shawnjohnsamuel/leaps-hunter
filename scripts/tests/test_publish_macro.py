@@ -56,7 +56,7 @@ def _cards(doc):
 class PublishMacroTests(unittest.TestCase):
     def test_only_allowlisted_keys_and_no_private_text(self):
         doc = pm.build(copy.deepcopy(STATE), CFG)
-        self.assertEqual(set(doc), {"schema_version", "kind", "disclaimer", "date", "as_of",
+        self.assertEqual(set(doc), {"schema_version", "kind", "disclaimer", "date", "as_of", "headline",
                                     "framework_version", "regime", "hard_gate_active", "sources_ok", "groups"})
         for c in _cards(doc).values():
             self.assertEqual(set(c), pm.CARD_KEYS)
@@ -76,7 +76,9 @@ class PublishMacroTests(unittest.TestCase):
         self.assertEqual(c["breakeven_5y5y"]["status"], "neutral")
         self.assertEqual(c["ig_oas"]["status"], "warning")  # 85th percentile
         self.assertEqual(c["ndx_200d"]["status"], "warning")  # below its 200-day
-        self.assertEqual(c["credit_stress"]["display"], "Inactive")
+        self.assertEqual(c["credit_stress"]["display"], "Off")
+        self.assertEqual(doc["regime"]["size_vs_normal"], 0.5)
+        self.assertEqual(doc["regime"]["score_threshold_normal"], 75)
 
     def test_active_gate_is_stressed(self):
         s = copy.deepcopy(STATE)
@@ -87,6 +89,8 @@ class PublishMacroTests(unittest.TestCase):
         self.assertEqual(c["hy_oas"]["status"], "stressed")
         self.assertIn("2 so far", c["credit_stress"]["detail"])
         self.assertTrue(doc["hard_gate_active"])
+        self.assertIn("emergency brake", doc["headline"])
+        self.assertIn("no new picks", c["credit_stress"]["why"])
 
     def test_old_state_without_new_fields_still_builds(self):
         s = copy.deepcopy(STATE)
@@ -96,6 +100,34 @@ class PublishMacroTests(unittest.TestCase):
         c = _cards(pm.build(s, CFG))
         self.assertEqual(c["hy_oas"]["detail"], "20-day change —")
         self.assertNotIn("sofr", c)
+
+    def test_every_card_has_plain_words(self):
+        for c in _cards(pm.build(copy.deepcopy(STATE), CFG)).values():
+            self.assertTrue(c["why"], c["id"])
+            self.assertTrue(c["technical"], c["id"])
+            self.assertNotEqual(c["label"], c["technical"], c["id"])
+
+    def test_low_credit_premium_explains_why_red(self):
+        c = _cards(pm.build(copy.deepcopy(STATE), CFG))["baa10y_spread"]
+        self.assertEqual(c["status"], "stressed")
+        self.assertIn("complacency", c["why"])
+
+    def test_headline_names_the_signs_that_are_on(self):
+        doc = pm.build(copy.deepcopy(STATE), CFG)
+        self.assertTrue(doc["headline"].startswith("Three of the four warning signs are on: stocks are expensive,"))
+        self.assertIn("restricted mode", doc["headline"])
+        self.assertIn("half its usual size", doc["headline"])
+        self.assertNotIn("Fed", doc["headline"])  # liquidity is off
+
+    def test_headline_below_trigger(self):
+        comp = {"cape_gt_95pct": True, "hy_oas_lt_20pct": True,
+                "real_30y_gt_90pct": False, "net_liquidity_contracting": False}
+        h = pm.headline(comp, 2, 3, False, False)
+        self.assertEqual(h, "Two of the four warning signs are on: stocks are expensive and lenders are "
+                            "pricing in very little risk. One more would put the screener in restricted "
+                            "mode. For now it runs normally.")
+        none = pm.headline({k: False for k in comp}, 0, 3, False, False)
+        self.assertTrue(none.startswith("None of the four warning signs"))
 
     def test_no_readings_is_an_error(self):
         s = copy.deepcopy(STATE)
