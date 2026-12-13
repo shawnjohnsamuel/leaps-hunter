@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "as_of": "2026-12-10",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
@@ -14,8 +14,83 @@
     "score_threshold": 80,
     "score_threshold_normal": 75,
     "kelly_multiplier": 0.125,
-    "size_vs_normal": 0.5
+    "size_vs_normal": 0.5,
+    "R_week_ago": 3,
+    "R_week_ago_date": "2026-12-04"
   },
+  "history": [
+    {"date": "2026-09-03", "R": 4},
+    {"date": "2026-09-04", "R": 4},
+    {"date": "2026-09-10", "R": 4},
+    {"date": "2026-09-11", "R": 4},
+    {"date": "2026-09-14", "R": 4},
+    {"date": "2026-09-15", "R": 4},
+    {"date": "2026-09-16", "R": 4},
+    {"date": "2026-09-17", "R": 4},
+    {"date": "2026-09-18", "R": 3},
+    {"date": "2026-09-21", "R": 3},
+    {"date": "2026-09-22", "R": 3},
+    {"date": "2026-09-23", "R": 3},
+    {"date": "2026-09-24", "R": 3},
+    {"date": "2026-09-25", "R": 3},
+    {"date": "2026-09-28", "R": 4},
+    {"date": "2026-09-29", "R": 4},
+    {"date": "2026-09-30", "R": 4},
+    {"date": "2026-10-01", "R": 4},
+    {"date": "2026-10-02", "R": 4},
+    {"date": "2026-10-05", "R": 4},
+    {"date": "2026-10-06", "R": 4},
+    {"date": "2026-10-07", "R": 4},
+    {"date": "2026-10-08", "R": 4},
+    {"date": "2026-10-09", "R": 4},
+    {"date": "2026-10-12", "R": 4},
+    {"date": "2026-10-13", "R": 4},
+    {"date": "2026-10-14", "R": 4},
+    {"date": "2026-10-15", "R": 4},
+    {"date": "2026-10-16", "R": 4},
+    {"date": "2026-10-19", "R": 4},
+    {"date": "2026-10-20", "R": 4},
+    {"date": "2026-10-21", "R": 4},
+    {"date": "2026-10-22", "R": 4},
+    {"date": "2026-10-23", "R": 4},
+    {"date": "2026-10-26", "R": 4},
+    {"date": "2026-10-27", "R": 4},
+    {"date": "2026-10-28", "R": 4},
+    {"date": "2026-10-29", "R": 4},
+    {"date": "2026-10-30", "R": 4},
+    {"date": "2026-10-31", "R": 4},
+    {"date": "2026-11-02", "R": 4},
+    {"date": "2026-11-03", "R": 4},
+    {"date": "2026-11-04", "R": 4},
+    {"date": "2026-11-05", "R": 4},
+    {"date": "2026-11-06", "R": 4},
+    {"date": "2026-11-08", "R": 4},
+    {"date": "2026-11-09", "R": 4},
+    {"date": "2026-11-10", "R": 4},
+    {"date": "2026-11-11", "R": 4},
+    {"date": "2026-11-12", "R": 4},
+    {"date": "2026-11-13", "R": 3},
+    {"date": "2026-11-15", "R": 3},
+    {"date": "2026-11-16", "R": 3},
+    {"date": "2026-11-17", "R": 3},
+    {"date": "2026-11-18", "R": 3},
+    {"date": "2026-11-19", "R": 3},
+    {"date": "2026-11-20", "R": 3},
+    {"date": "2026-11-22", "R": 3},
+    {"date": "2026-11-23", "R": 3},
+    {"date": "2026-11-24", "R": 3},
+    {"date": "2026-11-25", "R": 3},
+    {"date": "2026-11-27", "R": 3},
+    {"date": "2026-11-30", "R": 3},
+    {"date": "2026-12-01", "R": 3},
+    {"date": "2026-12-02", "R": 3},
+    {"date": "2026-12-03", "R": 3},
+    {"date": "2026-12-04", "R": 3},
+    {"date": "2026-12-10", "R": 3},
+    {"date": "2026-12-11", "R": 3},
+    {"date": "2026-12-12", "R": 3},
+    {"date": "2026-12-13", "R": 3}
+  ],
   "hard_gate_active": false,
   "sources_ok": true,
   "groups": [
@@ -34,7 +109,8 @@
           "counts_toward_R": true,
           "why": "Stocks are expensive against a decade of earnings. Historically that has meant lower returns over the following years.",
           "rule": "A warning sign when above 95% of its history",
-          "detail": null
+          "detail": null,
+          "week": null
         },
         {
           "id": "real_30y",
@@ -48,7 +124,12 @@
           "counts_toward_R": true,
           "why": "Borrowing for the long term costs more after inflation than almost ever. That weighs on what investors will pay for future growth.",
           "rule": "A warning sign when above 90% of its history",
-          "detail": null
+          "detail": null,
+          "week": {
+            "dir": "down",
+            "text": "−0.12 pts",
+            "since": "2026-12-03"
+          }
         }
       ]
     },
@@ -67,7 +148,12 @@
           "counts_toward_R": true,
           "why": "Lenders ask very little extra to lend to riskier companies. A low number here means complacency, so there is little cushion if things turn.",
           "rule": "A warning sign when below 20% of its history: credit priced for perfection",
-          "detail": null
+          "detail": null,
+          "week": {
+            "dir": "up",
+            "text": "+0.04 pts",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "hy_oas",
@@ -81,7 +167,12 @@
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change +56 bp"
+          "detail": "20-day change +56 bp",
+          "week": {
+            "dir": "up",
+            "text": "+28 bp",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "credit_stress",
@@ -95,7 +186,8 @@
           "counts_toward_R": null,
           "why": "Credit markets are not stressed enough to stop new picks.",
           "rule": "While on, the screener makes no new picks at all",
-          "detail": null
+          "detail": null,
+          "week": null
         }
       ]
     },
@@ -114,7 +206,12 @@
           "counts_toward_R": null,
           "why": "No sharp move in the 10-year rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 35 bp in 10 days, together with the other two",
-          "detail": "10-day change +8 bp"
+          "detail": "10-day change +8 bp",
+          "week": {
+            "dir": "down",
+            "text": "−0.15 pts",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "real_10y",
@@ -128,7 +225,12 @@
           "counts_toward_R": null,
           "why": "No sharp move in the after-inflation rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 40 bp in 10 days, together with the other two",
-          "detail": "10-day change +7 bp"
+          "detail": "10-day change +7 bp",
+          "week": {
+            "dir": "down",
+            "text": "−0.15 pts",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "breakeven_5y5y",
@@ -142,7 +244,12 @@
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change -5 bp"
+          "detail": "10-day change -5 bp",
+          "week": {
+            "dir": "down",
+            "text": "−0.01 pts",
+            "since": "2026-12-04"
+          }
         },
         {
           "id": "inflation_duration_shock",
@@ -156,7 +263,8 @@
           "counts_toward_R": null,
           "why": "Rates and inflation expectations are not jumping together.",
           "rule": "While on, the screener makes no new picks at all",
-          "detail": null
+          "detail": null,
+          "week": null
         }
       ]
     },
@@ -175,7 +283,12 @@
           "counts_toward_R": false,
           "why": "The Fed is not draining money from the financial system compared with three months ago.",
           "rule": "A warning sign when lower than 13 weeks ago",
-          "detail": "13-week change +18 bn"
+          "detail": "13-week change +18 bn",
+          "week": {
+            "dir": "up",
+            "text": "+$101 bn",
+            "since": "2026-12-02"
+          }
         }
       ]
     },
@@ -194,7 +307,12 @@
           "counts_toward_R": null,
           "why": "What banks pay to borrow overnight, roughly where the Fed has set rates.",
           "rule": "Background only: never lights amber or red",
-          "detail": null
+          "detail": null,
+          "week": {
+            "dir": "up",
+            "text": "+0.22 pts",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "ig_oas",
@@ -208,7 +326,12 @@
           "counts_toward_R": null,
           "why": "Borrowing costs for big, financially strong companies, the tech giants among them, are higher than usual.",
           "rule": "Background only: amber above 80% of its last three years",
-          "detail": null
+          "detail": null,
+          "week": {
+            "dir": "up",
+            "text": "+4 bp",
+            "since": "2026-12-03"
+          }
         },
         {
           "id": "ndx_200d",
@@ -222,7 +345,12 @@
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 26,313"
+          "detail": "Index 26,313",
+          "week": {
+            "dir": "down",
+            "text": "−2.2 pts",
+            "since": "2026-12-04"
+          }
         },
         {
           "id": "ndx_rsi",
@@ -236,7 +364,12 @@
           "counts_toward_R": null,
           "why": "Short-term momentum is neither overheated nor washed out.",
           "rule": "Background only: amber above 70 (overbought) or below 30 (oversold)",
-          "detail": null
+          "detail": null,
+          "week": {
+            "dir": "down",
+            "text": "−2",
+            "since": "2026-12-04"
+          }
         }
       ]
     }
