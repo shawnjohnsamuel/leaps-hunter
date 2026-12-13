@@ -42,11 +42,23 @@ jobs:
           # The macro dashboard file (scripts/publish_macro.py, ADR 0025): public
           # FRED/Shiller readings and the R throttle, checked down to each card.
           ALLOWED_MACRO = {"schema_version","kind","disclaimer","date","as_of","headline",
-                           "framework_version","regime","hard_gate_active","sources_ok","groups"}
+                           "framework_version","regime","hard_gate_active","sources_ok","groups",
+                           "history"}
           ALLOWED_MACRO_REGIME = {"R","max","trigger_R","restricted","score_threshold",
-                                  "score_threshold_normal","kelly_multiplier","size_vs_normal"}
+                                  "score_threshold_normal","kelly_multiplier","size_vs_normal",
+                                  "R_week_ago","R_week_ago_date"}
           ALLOWED_MACRO_CARD = {"id","label","technical","display","date","percentile","history_from",
-                                "status","counts_toward_R","why","rule","detail"}
+                                "status","counts_toward_R","why","rule","detail","week"}
+          ALLOWED_MACRO_WEEK = {"dir","text","since"}
+          # R per day, in macro.json and in the one-off seed of older days.
+          ALLOWED_MACRO_SEED = {"schema_version","kind","note","history"}
+
+          def check_history(history):
+              errs = []
+              for e in history or []:
+                  if not isinstance(e, dict) or set(e) != {"date", "R"} or not isinstance(e.get("R"), int):
+                      errs.append(f"history entry is not exactly {{date, R}}: {e!r}")
+              return errs
 
           def check_macro(f, doc):
               errs = []
@@ -58,6 +70,9 @@ jobs:
                   errs += [f"non-allowlisted group key {k!r}" for k in set(g) - {"name", "cards"}]
                   for c in g.get("cards") or []:
                       errs += [f"card {c.get('id')!r}: non-allowlisted key {k!r}" for k in set(c) - ALLOWED_MACRO_CARD]
+                      errs += [f"card {c.get('id')!r}: non-allowlisted week key {k!r}"
+                               for k in set(c.get("week") or {}) - ALLOWED_MACRO_WEEK]
+              errs += check_history(doc.get("history"))
               for e in errs:
                   print(f"::error::{f}: {e}")
               return bool(errs)
@@ -67,6 +82,13 @@ jobs:
               doc = json.load(open(f))
               if doc.get("kind") == "public-macro":
                   bad |= check_macro(f, doc)
+                  continue
+              if doc.get("kind") == "public-macro-history":
+                  errs = [f"non-allowlisted key {k!r}" for k in set(doc) - ALLOWED_MACRO_SEED]
+                  errs += check_history(doc.get("history"))
+                  for e in errs:
+                      print(f"::error::{f}: {e}")
+                  bad |= bool(errs)
                   continue
               version = doc.get("schema_version")
               allowed = ALLOWED_V1 if version == 1 else ALLOWED_V2 if version == 2 else None

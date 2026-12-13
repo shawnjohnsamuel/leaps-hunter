@@ -71,3 +71,25 @@ date, puts the rule behind a "How it's judged" toggle, and labels the gauge Calm
 Restricted. The wording describes what the screener does, not what a reader should do.
 leak-check's allowlists include the new keys. The web types mark them optional, so a file
 written by the earlier publisher still renders.
+
+## Addendum 2 (2026-12-12): history, weekly change, phone layout
+
+- **History.** `macro.json` now carries `history`, one `{date, R}` per refresh day (up to 800).
+  The private state keeps only the latest reading, so `publish_macro.py` carries the list
+  forward from the previous public file at `--out` (the Action's fresh clone of `main`).
+  Days before that come from `public-data/macro-history-seed.json`, written once by
+  `scripts/seed_macro_history.py` from the data repo's git log of `state/macro-latest.json`
+  (only the date and R leave it; R is already public). It starts on 2026-09-03. The seed is a
+  separate file because the bot rewrites `macro.json` several times a day, and a PR touching it
+  would conflict.
+- **Week-ago readings.** `macro_refresh.py` stores `week_ago` (value and date) on each
+  reading: the last observation at least 7 days before the latest one, or none if that is
+  more than 4 days older still, so monthly CAPE and data gaps get no arrow. Each card's `week`
+  is the change in its own units, and `regime.R_week_ago` comes from the history.
+- **Phones.** Under 640px the cards become one row each (lamp, label, value, weekly arrow),
+  and a tap opens the full text. "How to read it" is collapsed there. The page went from about
+  5,000px tall to about 2,900px on a 375px screen.
+
+Arrows are grey: whether up is bad depends on the reading, and the lamp already says that.
+leak-check allowlists `history` (entries exactly `{date, R}`), `week` (`dir`, `text`, `since`)
+and the seed file's kind, `public-macro-history`.

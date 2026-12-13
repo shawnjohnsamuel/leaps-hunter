@@ -154,7 +154,11 @@ export type MacroCard = {
   why?: string | null; // what the reading means, in plain words
   rule: string;
   detail: string | null;
+  // Change against the reading about a week earlier, already in the card's units.
+  week?: { dir: "up" | "down" | "flat"; text: string; since: string | null } | null;
 };
+
+export type MacroHistoryPoint = { date: string; R: number };
 
 export type PublicMacro = {
   schema_version: 1;
@@ -172,7 +176,10 @@ export type PublicMacro = {
     score_threshold_normal?: number;
     kelly_multiplier: number;
     size_vs_normal?: number | null;
+    R_week_ago?: number | null;
+    R_week_ago_date?: string | null;
   };
+  history?: MacroHistoryPoint[];
   headline?: string;
   hard_gate_active: boolean;
   sources_ok: boolean;

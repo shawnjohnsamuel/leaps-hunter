@@ -2,7 +2,9 @@
 each card's lamp follows the R components and gate thresholds."""
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from engine.config import TEMPLATE_PATH, load_config
 from scripts import publish_macro as pm
@@ -57,7 +59,8 @@ class PublishMacroTests(unittest.TestCase):
     def test_only_allowlisted_keys_and_no_private_text(self):
         doc = pm.build(copy.deepcopy(STATE), CFG)
         self.assertEqual(set(doc), {"schema_version", "kind", "disclaimer", "date", "as_of", "headline",
-                                    "framework_version", "regime", "hard_gate_active", "sources_ok", "groups"})
+                                    "framework_version", "regime", "hard_gate_active", "sources_ok", "groups",
+                                    "history"})
         for c in _cards(doc).values():
             self.assertEqual(set(c), pm.CARD_KEYS)
         self.assertNotIn("PRIVATE", json.dumps(doc))
@@ -138,3 +141,61 @@ class PublishMacroTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeekAndHistoryTests(unittest.TestCase):
+    def _state(self):
+        st = copy.deepcopy(STATE)
+        rd = st["readings"]
+        rd["baa10y_spread"]["week_ago"] = {"value": 1.50, "date": "2026-12-01"}
+        rd["hy_oas"]["week_ago"] = {"value": 3.48, "date": "2026-12-01"}
+        rd["real_30y"]["week_ago"] = {"value": 3.24, "date": "2026-12-01"}
+        rd["net_liquidity_bn"]["week_ago"] = {"value": 5800.0, "date": "2026-11-25"}
+        rd["context"]["nasdaq100"]["week_ago"] = {"value": 26000, "date": "2026-12-01",
+                                                  "vs_200dma_pct": -3.0, "rsi14": 50.2}
+        return st
+
+    def test_week_change_in_card_units(self):
+        c = _cards(pm.build(self._state(), CFG))
+        self.assertEqual(c["baa10y_spread"]["week"], {"dir": "up", "text": "+0.05 pts", "since": "2026-12-01"})
+        self.assertEqual(c["hy_oas"]["week"]["text"], "+12 bp")
+        self.assertEqual(c["real_30y"]["week"], {"dir": "flat", "text": "no change", "since": "2026-12-01"})
+        self.assertEqual(c["net_liquidity"]["week"], {"dir": "down", "text": "−$26 bn", "since": "2026-11-25"})
+        self.assertEqual(c["ndx_200d"]["week"]["text"], "−2.3 pts")
+        self.assertEqual(c["ndx_rsi"]["week"]["text"], "−6")
+        for k in ("cape", "nominal_10y", "credit_stress", "sofr"):
+            self.assertIsNone(c[k]["week"], k)  # no week_ago, or a gate card
+        for card in c.values():
+            if card["week"]:
+                self.assertEqual(set(card["week"]), pm.WEEK_KEYS)
+
+    def test_history_merges_seed_prev_and_today(self):
+        seed = [{"date": "2026-11-30", "R": 4}, {"date": "2026-12-02", "R": 4}, {"date": "bad"}]
+        prev = [{"date": "2026-12-02", "R": 3}, {"date": "2026-12-09", "R": 2}, {"date": "2026-12-10", "R": 1}]
+        doc = pm.build(self._state(), CFG, prev_history=prev, seed_history=seed)
+        self.assertEqual(doc["history"], [{"date": "2026-11-30", "R": 4}, {"date": "2026-12-02", "R": 3},
+                                          {"date": "2026-12-09", "R": 2}, {"date": "2026-12-10", "R": 3}])
+        for e in doc["history"]:
+            self.assertEqual(set(e), pm.HISTORY_KEYS)
+        # a week before 2026-12-10 is 12-03; the last day on or before it is 12-02
+        self.assertEqual((doc["regime"]["R_week_ago"], doc["regime"]["R_week_ago_date"]), (3, "2026-12-02"))
+
+    def test_no_week_ago_R_across_a_gap(self):
+        doc = pm.build(self._state(), CFG, prev_history=[{"date": "2026-11-20", "R": 4}])
+        self.assertIsNone(doc["regime"]["R_week_ago"])
+        self.assertEqual(len(pm.build(self._state(), CFG)["history"]), 1)
+
+    def test_main_carries_history_forward_and_survives_a_bad_prev_file(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "data" / "state").mkdir(parents=True)
+        (d / "data" / "state" / "macro-latest.json").write_text(json.dumps(self._state()))
+        (d / "data" / "state" / "config.yaml").write_text(Path(TEMPLATE_PATH).read_text())
+        out = d / "site" / "public-data" / "macro.json"
+        out.parent.mkdir(parents=True)
+        out.write_text("{not json")
+        (out.parent / "macro-history-seed.json").write_text(json.dumps(
+            {"schema_version": 1, "kind": pm.SEED_KIND, "history": [{"date": "2026-12-03", "R": 4}]}))
+        self.assertEqual(pm.main(["--data", str(d / "data"), "--out", str(out)]), 0)
+        doc = json.loads(out.read_text())
+        self.assertEqual(doc["history"], [{"date": "2026-12-03", "R": 4}, {"date": "2026-12-10", "R": 3}])
+        self.assertEqual(doc["regime"]["R_week_ago"], 4)

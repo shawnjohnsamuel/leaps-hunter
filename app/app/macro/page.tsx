@@ -1,5 +1,13 @@
 import { getMacro } from "@/lib/data";
-import { IndicatorColumn, Legend, RGauge, shortDate } from "@/components/macro";
+import {
+  CompactGroup,
+  IndicatorColumn,
+  Legend,
+  RGauge,
+  RHistory,
+  shortDate,
+  weekAgoWords,
+} from "@/components/macro";
 import { Disclaimer } from "@/components/ui";
 
 export const metadata = { title: "Macro — Take the LEAP" };
@@ -42,6 +50,32 @@ export default function MacroPage() {
       }, at ${half}.`
     : `The screener runs normally: setups scoring ${regime.score_threshold}+ qualify, at full size.`;
   const cardCount = m.groups.reduce((n, g) => n + g.cards.length, 0);
+  const weekAgo = weekAgoWords(regime);
+  const hasWeek = m.groups.some((g) => g.cards.some((c) => c.week));
+
+  const howToRead = (
+    <>
+      <p>
+        The gauge counts how many of {regime.max} warning signs are on: expensive stocks,
+        complacent lenders, high long-term rates after inflation, and the Fed draining money. At{" "}
+        {regime.trigger_R} or more the screener turns <span className="text-red-400">restricted</span>:
+        pickier, and smaller.
+      </p>
+      <p className="mt-2">
+        Separately, two emergency brakes (credit stress and an inflation shock) stop all new picks
+        while on.{" "}
+        {m.hard_gate_active ? (
+          <span className="text-red-400">One is on now.</span>
+        ) : (
+          <span className="text-emerald-400">Neither is on.</span>
+        )}
+      </p>
+      <p className="mt-2 text-zinc-400">
+        Each reading&apos;s lamp shows its own rule: green normal, amber worth watching, red a warning.
+        {hasWeek && " Arrows show the change over the past week; up or down is not good or bad by itself."}
+      </p>
+    </>
+  );
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
@@ -72,7 +106,9 @@ export default function MacroPage() {
           {/* Gauge column */}
           <aside className="flex flex-col gap-4">
             <div className="rounded-xl border border-zinc-700/60 bg-gradient-to-b from-zinc-800 to-zinc-900 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <RGauge regime={regime} />
+              <div className="mx-auto max-w-[260px] lg:max-w-none">
+                <RGauge regime={regime} />
+              </div>
               <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Warning signs on</p>
               <div className="mt-1 flex items-end gap-3">
                 <div className="font-mono text-5xl font-bold leading-none text-zinc-50">
@@ -85,6 +121,7 @@ export default function MacroPage() {
                   {mode.word}
                 </div>
               </div>
+              {weekAgo && <p className="mt-1.5 text-[12px] text-zinc-400">{weekAgo}</p>}
               <p className="mt-2 flex flex-wrap gap-x-3 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                 {zones.map((z) => (
                   <span key={z.word}>
@@ -95,32 +132,37 @@ export default function MacroPage() {
               <p className="mt-3 text-[13px] leading-snug text-zinc-300">{sizing}</p>
             </div>
 
-            <div className="rounded-xl border border-zinc-800 bg-black/70 p-4 font-mono text-[12px] leading-relaxed text-zinc-300">
+            {m.history && m.history.length > 1 && (
+              <RHistory history={m.history} max={regime.max} trigger_R={regime.trigger_R} />
+            )}
+
+            <details className="group rounded-xl border border-zinc-800 bg-black/70 p-4 font-mono text-[12px] leading-relaxed text-zinc-300 sm:hidden">
+              <summary className="cursor-pointer list-none text-[10px] uppercase tracking-wider text-zinc-500 [&::-webkit-details-marker]:hidden">
+                How to read it{" "}
+                <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
+                  ▸
+                </span>
+              </summary>
+              <div className="mt-2">{howToRead}</div>
+            </details>
+            <div className="hidden rounded-xl border border-zinc-800 bg-black/70 p-4 font-mono text-[12px] leading-relaxed text-zinc-300 sm:block">
               <p className="mb-2 text-[10px] uppercase tracking-wider text-zinc-500">How to read it</p>
-              <p>
-                The gauge counts how many of {regime.max} warning signs are on: expensive stocks,
-                complacent lenders, high long-term rates after inflation, and the Fed draining money. At{" "}
-                {regime.trigger_R} or more the screener turns <span className="text-red-400">restricted</span>:
-                pickier, and smaller.
-              </p>
-              <p className="mt-2">
-                Separately, two emergency brakes (credit stress and an inflation shock) stop all new picks
-                while on.{" "}
-                {m.hard_gate_active ? (
-                  <span className="text-red-400">One is on now.</span>
-                ) : (
-                  <span className="text-emerald-400">Neither is on.</span>
-                )}
-              </p>
-              <p className="mt-2 text-zinc-400">
-                Each card&apos;s lamp shows its own reading: green normal, amber worth watching, red a warning.
-              </p>
+              {howToRead}
             </div>
           </aside>
 
           {/* Indicator grid */}
           <div className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {/* Phones: compact rows, tap for the full card text */}
+            <div className="flex flex-col gap-2.5 sm:hidden">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                Tap a reading for what it means{hasWeek && " · arrows: change over the past week"}
+              </p>
+              {m.groups.map((g) => (
+                <CompactGroup key={g.name} name={g.name} cards={g.cards} />
+              ))}
+            </div>
+            <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {m.groups.map((g) => (
                 <IndicatorColumn key={g.name} name={g.name} cards={g.cards} />
               ))}
