@@ -111,7 +111,7 @@ def main():
 <div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:12px;font-size:13px;margin:12px 0">
 <b>⚠️ {DISCLAIMER}</b></div>
 {''.join(body_bits)}
-<p><a href="{site}/dashboard">View the full record →</a></p>
+<p><a href="{site}/dashboard">View the full record →</a> · <a href="{site}/macro">Today's macro dashboard →</a></p>
 <hr style="border:none;border-top:1px solid #ddd;margin:24px 0">
 <p style="font-size:12px;color:#888">{DISCLAIMER} You are receiving this because you
 subscribed at {site}. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}">Unsubscribe</a> any time.</p>
