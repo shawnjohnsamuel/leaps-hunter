@@ -1,4 +1,4 @@
-import type { MacroCard, MacroStatus, PublicMacro } from "@/lib/data";
+import type { MacroCard, MacroHistoryPoint, MacroStatus, PublicMacro } from "@/lib/data";
 
 // Instrument-panel styling after Finimize's AI Bubble Dashboard: an analog
 // gauge for the headline reading, then columns of lamp cards under a colored
@@ -141,6 +141,37 @@ export function percentileWords(pct: number, historyFrom: string | null): string
   return `Lower than ${Math.min(100 - p, 99)}% of readings${since}`;
 }
 
+// "▲ 0.04 pts vs Dec 3". Grey on purpose: up is not good or bad by itself,
+// the lamp says that.
+const ARROW = { up: "▲", down: "▼", flat: "▬" } as const;
+
+export function WeekChange({
+  week,
+  showSince = true,
+  className = "",
+}: {
+  week: NonNullable<MacroCard["week"]>;
+  showSince?: boolean;
+  className?: string;
+}) {
+  const since = showSince ? shortDate(week.since) : null;
+  const text = week.dir === "flat" ? week.text : week.text.replace(/^[+−-]/, "");
+  const verb = week.dir === "up" ? "up" : week.dir === "down" ? "down" : "";
+  return (
+    <span
+      className={`whitespace-nowrap font-mono text-[11px] text-zinc-400 ${className}`}
+      title={since ? `Change since ${since}` : "Change over the past week"}
+    >
+      <span aria-hidden="true" className="text-[9px]">
+        {ARROW[week.dir]}
+      </span>{" "}
+      <span className="sr-only">{verb} </span>
+      {text}
+      {since && <span className="text-zinc-500"> vs {since}</span>}
+    </span>
+  );
+}
+
 export function IndicatorCard({ card }: { card: MacroCard }) {
   const asOf = shortDate(card.date);
   return (
@@ -159,6 +190,7 @@ export function IndicatorCard({ card }: { card: MacroCard }) {
       <div className="mt-2 whitespace-nowrap font-mono text-2xl font-semibold tracking-tight text-zinc-50 xl:text-xl">
         {card.display}
       </div>
+      {card.week && <WeekChange week={card.week} className="mt-0.5 block" />}
       {card.why && <p className="mt-1.5 text-[12px] leading-snug text-zinc-300">{card.why}</p>}
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-400">
         {card.percentile != null && <span>{percentileWords(card.percentile, card.history_from)}</span>}
@@ -206,4 +238,202 @@ export function Legend() {
       <span>Lamp = each reading against its own rule · Column color = average of its lamps</span>
     </div>
   );
+}
+
+// ---------------------------------------------------------------------------
+// Phones: one tappable row per reading instead of a full card.
+// ---------------------------------------------------------------------------
+export function CompactRow({ card }: { card: MacroCard }) {
+  const asOf = shortDate(card.date);
+  return (
+    <details className="group border-t border-zinc-800 first:border-t-0">
+      <summary className="flex cursor-pointer list-none items-center gap-2.5 py-2.5 [&::-webkit-details-marker]:hidden">
+        <Lamp status={card.status} />
+        <span className="min-w-0 flex-1 text-[13px] leading-snug text-zinc-200">{card.label}</span>
+        <span className="flex flex-col items-end">
+          <span className="whitespace-nowrap font-mono text-[15px] font-semibold text-zinc-50">{card.display}</span>
+          {card.week && <WeekChange week={card.week} showSince={false} className="text-[10px]" />}
+        </span>
+        <span aria-hidden="true" className="text-[11px] text-zinc-500 transition-transform group-open:rotate-90">
+          ▸
+        </span>
+      </summary>
+      <div className="flex flex-col gap-1.5 pb-3 pl-5 pr-4 text-[12px] leading-snug">
+        {card.why && <p className="text-zinc-300">{card.why}</p>}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-400">
+          {card.percentile != null && <span>{percentileWords(card.percentile, card.history_from)}</span>}
+          <CountsTag counts={card.counts_toward_R} />
+        </div>
+        {card.detail && <p className="font-mono text-[11px] text-zinc-400">{card.detail}</p>}
+        <p className="text-[11px] text-zinc-500">
+          <span className="text-zinc-400">How it&apos;s judged:</span> {card.rule}
+        </p>
+        {(card.technical || asOf) && (
+          <p className="font-mono text-[10px] text-zinc-500">
+            {[card.technical, asOf && `as of ${asOf}`, card.week?.since && `change vs ${shortDate(card.week.since)}`]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )}
+      </div>
+    </details>
+  );
+}
+
+export function CompactGroup({ name, cards }: { name: string; cards: MacroCard[] }) {
+  const plate = plateStatus(cards);
+  return (
+    <section className="rounded-lg border border-zinc-700/60 bg-zinc-900/80 px-3 pb-0.5 pt-2.5">
+      <div className="mb-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em]">
+        <span className="font-bold text-zinc-300">{name}</span>
+        <span className={`rounded px-1.5 py-px font-bold ${PLATE[plate]}`}>{LAMP[plate].label}</span>
+      </div>
+      {cards.map((c) => (
+        <CompactRow key={c.id} card={c} />
+      ))}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// History: R week by week (the last reading of each week), newest on the right.
+// ---------------------------------------------------------------------------
+function parseIso(iso: string): number {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
+const DAY = 86_400_000;
+
+function mondayOf(t: number): number {
+  const dow = (new Date(t).getUTCDay() + 6) % 7; // Monday = 0
+  return t - dow * DAY;
+}
+
+function isoOf(t: number): string {
+  return new Date(t).toISOString().slice(0, 10);
+}
+
+export function weeklyR(history: MacroHistoryPoint[], maxWeeks = 52): { week: string; R: number | null }[] {
+  if (history.length === 0) return [];
+  const byWeek = new Map<number, number>();
+  for (const h of [...history].sort((a, b) => a.date.localeCompare(b.date))) {
+    byWeek.set(mondayOf(parseIso(h.date)), h.R); // later days overwrite earlier ones
+  }
+  const weeks = [...byWeek.keys()].sort((a, b) => a - b);
+  const out: { week: string; R: number | null }[] = [];
+  for (let t = weeks[0]; t <= weeks[weeks.length - 1]; t += 7 * DAY) {
+    out.push({ week: isoOf(t), R: byWeek.get(t) ?? null });
+  }
+  return out.slice(-maxWeeks);
+}
+
+// First day of the unbroken run that ends today, for "since ..." sentences.
+function runStart(history: MacroHistoryPoint[], same: (R: number) => boolean): string | null {
+  let start: string | null = null;
+  for (let i = history.length - 1; i >= 0 && same(history[i].R); i--) start = history[i].date;
+  return start;
+}
+
+// A label under the first week of each month, by the week's Thursday so a
+// week straddling two months counts for the one with more of its days, and
+// never closer than three weeks to the previous label.
+function monthLabels(weeks: { week: string }[]): string[] {
+  let last = -Infinity;
+  let prevMonth = -1;
+  return weeks.map((w, i) => {
+    const month = new Date(parseIso(w.week) + 3 * DAY).getUTCMonth();
+    const changed = month !== prevMonth;
+    prevMonth = month;
+    if (!changed || i - last < 3) return "";
+    last = i;
+    return MONTHS[month];
+  });
+}
+
+function gaugeColor(R: number, max: number): string {
+  return WEDGE_COLORS[Math.round((R / Math.max(max, 1)) * (WEDGE_COLORS.length - 1))];
+}
+
+export function RHistory({
+  history,
+  max,
+  trigger_R,
+}: {
+  history: MacroHistoryPoint[];
+  max: number;
+  trigger_R: number;
+}) {
+  const sorted = [...history].sort((a, b) => a.date.localeCompare(b.date));
+  const weeks = weeklyR(sorted);
+  if (weeks.length < 2) return null;
+  const now = sorted[sorted.length - 1].R;
+  const restricted = now >= trigger_R;
+  const sameStart = runStart(sorted, (R) => R === now);
+  const modeStart = runStart(sorted, (R) => R >= trigger_R === restricted);
+  const first = sorted[0].date;
+  const sinceWords = (d: string | null) =>
+    d === first ? `since at least ${shortDate(d)}, when this record starts` : `since ${shortDate(d)}`;
+  const signs =
+    now === 0 ? "No warning signs on" : `${capital(NUMBER_WORDS_LOWER[now] ?? String(now))} warning sign${now === 1 ? "" : "s"} on`;
+
+  return (
+    <div className="rounded-xl border border-zinc-700/60 bg-gradient-to-b from-zinc-800 to-zinc-900 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-zinc-500">Warning signs, week by week</p>
+      <div className="relative h-16" role="img" aria-label={`Warning signs on, by week, from ${shortDate(weeks[0].week)}`}>
+        <div className="absolute inset-0 flex items-end gap-[2px]">
+          {weeks.map((w) => (
+            <div
+              key={w.week}
+              className="min-w-0 flex-1 rounded-t-[2px]"
+              title={w.R === null ? `Week of ${shortDate(w.week)}: no reading` : `Week of ${shortDate(w.week)}: ${w.R} of ${max}`}
+              style={{
+                height: w.R === null ? 0 : `${Math.max(w.R / max, 0.04) * 100}%`,
+                background: w.R === null ? "transparent" : gaugeColor(w.R, max),
+                opacity: 0.85,
+              }}
+            />
+          ))}
+        </div>
+        <div
+          className="absolute inset-x-0 border-t-[1.5px] border-dashed border-zinc-100/80"
+          style={{ bottom: `${(trigger_R / max) * 100}%` }}
+          aria-hidden="true"
+        />
+      </div>
+      <div className="mt-1 flex gap-[2px] font-mono text-[9px] uppercase text-zinc-500" aria-hidden="true">
+        {monthLabels(weeks).map((label, i) => (
+          <div key={weeks[i].week} className="min-w-0 flex-1 overflow-visible whitespace-nowrap">
+            {label}
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[12px] leading-snug text-zinc-300">
+        {signs} {sinceWords(sameStart)}.{" "}
+        {sameStart !== modeStart && (
+          <>
+            {restricted ? "Restricted mode" : "Running normally"} {sinceWords(modeStart)}.
+          </>
+        )}
+      </p>
+      <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+        Dashed line: restricted at {trigger_R}+
+      </p>
+    </div>
+  );
+}
+
+const NUMBER_WORDS_LOWER = ["none", "one", "two", "three", "four", "five"];
+
+function capital(w: string): string {
+  return w ? w[0].toUpperCase() + w.slice(1) : w;
+}
+
+export function weekAgoWords(regime: PublicMacro["regime"]): string | null {
+  const then = regime.R_week_ago;
+  if (then == null) return null;
+  const when = shortDate(regime.R_week_ago_date ?? null);
+  const at = when ? ` (${when})` : "";
+  if (then === regime.R) return `Same as a week ago${at}.`;
+  return `${then < regime.R ? "Up" : "Down"} from ${then} a week ago${at}.`;
 }

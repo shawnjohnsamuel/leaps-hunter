@@ -41,7 +41,7 @@ import os
 import sys
 import time
 from dataclasses import asdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from engine import macro, sources
@@ -89,6 +89,32 @@ def _rsi(closes: list[float], period: int = 14) -> float | None:
     return 100.0 if avg_l == 0 else round(100 - 100 / (1 + avg_g / avg_l), 1)
 
 
+def _week_ago_index(series, days: int = 7, slack: int = 4) -> int | None:
+    """Index of the last observation on or before (latest date - days), for the
+    page's "vs a week earlier" arrows. None when that observation is more than
+    `slack` days older still: a monthly series (CAPE) has no week-ago reading,
+    and a gap in the data should not pass for one."""
+    if not series:
+        return None
+    target = date.fromisoformat(series[-1][0][:10]) - timedelta(days=days)
+    for i in range(len(series) - 1, -1, -1):
+        d = date.fromisoformat(series[i][0][:10])
+        if d <= target:
+            return i if (target - d).days <= slack else None
+    return None
+
+
+def _week_ago(series, scale: float = 1.0) -> dict | None:
+    i = _week_ago_index(series)
+    return None if i is None else {"value": round(series[i][1] * scale, 4), "date": series[i][0]}
+
+
+def _ndx_stats(closes: list[float]) -> tuple[float | None, float | None]:
+    sma200 = sum(closes[-200:]) / 200 if len(closes) >= 200 else None
+    gap = round((closes[-1] / sma200 - 1) * 100, 2) if sma200 else None
+    return gap, _rsi(closes[-300:])
+
+
 def _context_readings() -> tuple[dict, list[str]]:
     out, errors = {}, []
     for sid in CONTEXT_SERIES:
@@ -100,13 +126,19 @@ def _context_readings() -> tuple[dict, list[str]]:
         d, v = series[-1]
         if sid == "NASDAQ100":
             closes = [x for _, x in series]
-            sma200 = sum(closes[-200:]) / 200 if len(closes) >= 200 else None
-            out["nasdaq100"] = {"value": v, "date": d,
-                                "vs_200dma_pct": round((v / sma200 - 1) * 100, 2) if sma200 else None,
-                                "rsi14": _rsi(closes[-300:])}
+            gap, rsi = _ndx_stats(closes)
+            i = _week_ago_index(series)
+            if i is not None:
+                gap_then, rsi_then = _ndx_stats(closes[: i + 1])
+                week = {"value": series[i][1], "date": series[i][0],
+                        "vs_200dma_pct": gap_then, "rsi14": rsi_then}
+            else:
+                week = None
+            out["nasdaq100"] = {"value": v, "date": d, "vs_200dma_pct": gap, "rsi14": rsi,
+                                "week_ago": week}
         else:
             out[sid.lower()] = {"value": v, "date": d, "percentile": _pct([x for _, x in series], v),
-                                "history_from": series[0][0]}
+                                "history_from": series[0][0], "week_ago": _week_ago(series)}
     return out, errors
 
 
@@ -211,7 +243,7 @@ def refresh_macro(data: Path, cfg: dict, today: str) -> tuple[dict, list[str]]:
 
     def _ranked(sid):
         return {**_last(sid), "percentile": _pct([v for _, v in fred[sid]], fred[sid][-1][1]),
-                "history_from": fred[sid][0][0]}
+                "history_from": fred[sid][0][0], "week_ago": _week_ago(fred[sid])}
 
     def _moved(sid, lookback):
         # The gates' own windows: HY OAS over 20 observations, the three
@@ -226,8 +258,9 @@ def refresh_macro(data: Path, cfg: dict, today: str) -> tuple[dict, list[str]]:
         "note": ("Values behind each gate, written by scripts/macro_refresh.py. Percentiles are "
                  "against each series' full FRED/Shiller history, which starts at history_from (FRED "
                  "caps the ICE BofA spreads at about 3 years). change_Nd_bp is the move over "
-                 "the gate's own window in basis points. `context` is informational: no gate "
-                 "reads it."),
+                 "the gate's own window in basis points. week_ago is the observation about a "
+                 "week before the latest (none for monthly CAPE). `context` is informational: "
+                 "no gate reads it."),
         "cape": cape_reading,
         "baa10y_spread": _ranked("BAA10Y"),
         "real_30y": _ranked("DFII30"),
@@ -239,6 +272,7 @@ def refresh_macro(data: Path, cfg: dict, today: str) -> tuple[dict, list[str]]:
                              "percentile": _pct([v for _, v in liquidity], liq_now),
                              "history_from": liquidity[0][0],
                              "change_13w_bn": round((liq_now - liq_then) / 1000, 1) if liq_then else None,
+                             "week_ago": _week_ago(liquidity, scale=1 / 1000),
                              "contracting": rr.components["net_liquidity_contracting"]},
         "context": context,
     }

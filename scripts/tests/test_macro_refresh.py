@@ -98,3 +98,21 @@ class ReadingsTests(unittest.TestCase):
             self.assertIn("percentile", rd[k], k)
             self.assertIn("history_from", rd[k], k)
         self.assertIn("change_13w_bn", rd["net_liquidity_bn"])
+        # one observation a day, rising 0.01: the week-ago reading is 7 days back
+        self.assertEqual(rd["baa10y_spread"]["week_ago"]["date"], "2026-12-01")
+        self.assertAlmostEqual(rd["baa10y_spread"]["value"] - rd["baa10y_spread"]["week_ago"]["value"], 0.07)
+        self.assertEqual(rd["net_liquidity_bn"]["week_ago"]["date"], "2026-12-01")
+        self.assertIsNone(rd["cape"].get("week_ago"))  # not added to CAPE
+        ndx = rd["context"]["nasdaq100"]["week_ago"]
+        self.assertEqual(ndx["date"], "2026-12-01")
+        self.assertIn("vs_200dma_pct", ndx)
+
+    def test_week_ago_skips_monthly_and_gappy_series(self):
+        monthly = [("2026-10-01", 1.0), ("2026-11-01", 2.0), ("2026-12-01", 3.0)]
+        self.assertIsNone(mr._week_ago(monthly))
+        weekly = [("2026-11-18", 1.0), ("2026-11-25", 2.0), ("2026-12-02", 3.0)]
+        self.assertEqual(mr._week_ago(weekly), {"value": 2.0, "date": "2026-11-25"})
+        # Friday's latest, nothing between the Wednesday before last and today
+        gap = [("2026-11-20", 1.0), ("2026-12-04", 2.0)]
+        self.assertIsNone(mr._week_ago(gap))
+        self.assertIsNone(mr._week_ago([]))
