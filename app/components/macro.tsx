@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { MacroCard, MacroHistoryPoint, MacroStatus, PublicMacro } from "@/lib/data";
 
 // Instrument-panel styling after Finimize's AI Bubble Dashboard: an analog
@@ -436,4 +437,46 @@ export function weekAgoWords(regime: PublicMacro["regime"]): string | null {
   const at = when ? ` (${when})` : "";
   if (then === regime.R) return `Same as a week ago${at}.`;
   return `${then < regime.R ? "Up" : "Down"} from ${then} a week ago${at}.`;
+}
+
+// Calm / Cautious / Restricted, as the gauge labels them: at or past the
+// trigger is Restricted, one below it Cautious, the rest Calm.
+export function modeOf(regime: PublicMacro["regime"]): { word: string; color: string } {
+  if (regime.R >= regime.trigger_R) return { word: "Restricted", color: "text-red-400" };
+  if (regime.R === regime.trigger_R - 1) return { word: "Cautious", color: "text-amber-400" };
+  return { word: "Calm", color: "text-emerald-400" };
+}
+
+// Home-page tile: the gauge reading in one line, linking to /macro.
+export function MacroTile({ m }: { m: PublicMacro }) {
+  const { regime } = m;
+  const mode = modeOf(regime);
+  const weekAgo = weekAgoWords(regime);
+  return (
+    <Link
+      href="/macro"
+      className="group mb-12 block rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 transition-colors hover:border-zinc-600"
+    >
+      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+        Macro today · updated {shortDate(m.date)}
+      </span>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        <span className="font-mono text-3xl font-bold leading-none text-zinc-50">
+          {regime.R}
+          <span className="text-base font-normal text-zinc-500">/{regime.max}</span>
+        </span>
+        <span className="text-sm text-zinc-300">warning signs on</span>
+        <span
+          className={`rounded bg-black px-2 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] ${mode.color}`}
+        >
+          {mode.word}
+        </span>
+        {weekAgo && <span className="text-xs text-zinc-500">{weekAgo}</span>}
+      </div>
+      {m.headline && <p className="mt-3 text-sm leading-relaxed text-zinc-400">{m.headline}</p>}
+      <span className="mt-3 inline-block text-sm font-semibold text-emerald-400 group-hover:underline">
+        See every reading on the macro dashboard →
+      </span>
+    </Link>
+  );
 }

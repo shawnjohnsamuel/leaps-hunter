@@ -2,6 +2,7 @@ import { getMacro } from "@/lib/data";
 import {
   CompactGroup,
   IndicatorColumn,
+  modeOf,
   Legend,
   RGauge,
   RHistory,
@@ -25,14 +26,7 @@ export default function MacroPage() {
   }
 
   const { regime } = m;
-  // Words for the gauge: everything at or past the trigger is Restricted, one
-  // below it Cautious, the rest Calm.
-  const mode =
-    regime.R >= regime.trigger_R
-      ? { word: "Restricted", color: "text-red-400" }
-      : regime.R === regime.trigger_R - 1
-        ? { word: "Cautious", color: "text-amber-400" }
-        : { word: "Calm", color: "text-emerald-400" };
+  const mode = modeOf(regime);
   const calmTo = regime.trigger_R - 2;
   const zones = [
     calmTo >= 0 && { range: calmTo > 0 ? `0–${calmTo}` : "0", word: "Calm", color: "text-emerald-400" },

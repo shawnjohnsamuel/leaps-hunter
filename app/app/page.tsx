@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { getAllDays, getDisciplineStats, getLatest, isV2 } from "@/lib/data";
+import { getAllDays, getDisciplineStats, getLatest, getMacro, isV2 } from "@/lib/data";
 import { Disclaimer, MacroBadge, RegimeBadge, ResultBadge, Stat } from "@/components/ui";
 import { SignupForm } from "@/components/signup";
+import { MacroTile } from "@/components/macro";
 
 export default function Landing() {
   const days = getAllDays();
   const latest = getLatest();
   const stats = getDisciplineStats(days);
+  const macro = getMacro();
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
@@ -27,6 +29,8 @@ export default function Landing() {
           the rare candidate that survives every gate.
         </p>
       </section>
+
+      {macro && <MacroTile m={macro} />}
 
       {latest && isV2(latest) && (
         <section className="mb-12 rounded-xl border border-zinc-800 bg-zinc-900/60 p-6">
