@@ -119,8 +119,8 @@
           "id": "real_30y",
           "label": "Long-term rate after inflation",
           "technical": "Real 30-year yield (TIPS)",
-          "display": "3.15%",
-          "date": "2026-12-14",
+          "display": "3.16%",
+          "date": "2026-12-15",
           "percentile": 99.0,
           "history_from": "2010-02-22",
           "status": "stressed",
@@ -130,8 +130,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−0.09 pts",
-            "since": "2026-12-07"
+            "text": "−0.08 pts",
+            "since": "2026-12-08"
           }
         }
       ]
@@ -201,38 +201,38 @@
           "id": "nominal_10y",
           "label": "10-year interest rate",
           "technical": "10-year Treasury yield",
-          "display": "4.86%",
-          "date": "2026-12-14",
-          "percentile": 44.8,
+          "display": "4.84%",
+          "date": "2026-12-15",
+          "percentile": 44.6,
           "history_from": "1962-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the 10-year rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 35 bp in 10 days, together with the other two",
-          "detail": "10-day change -7 bp",
+          "detail": "10-day change -22 bp",
           "week": {
             "dir": "down",
-            "text": "−0.15 pts",
-            "since": "2026-12-07"
+            "text": "−0.17 pts",
+            "since": "2026-12-08"
           }
         },
         {
           "id": "real_10y",
           "label": "10-year rate after inflation",
           "technical": "Real 10-year yield (TIPS)",
-          "display": "2.78%",
-          "date": "2026-12-14",
-          "percentile": 98.9,
+          "display": "2.77%",
+          "date": "2026-12-15",
+          "percentile": 98.8,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the after-inflation rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 40 bp in 10 days, together with the other two",
-          "detail": "10-day change +0 bp",
+          "detail": "10-day change -11 bp",
           "week": {
             "dir": "down",
             "text": "−0.11 pts",
-            "since": "2026-12-07"
+            "since": "2026-12-08"
           }
         },
         {
@@ -259,7 +259,7 @@
           "label": "Inflation-shock brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-14",
+          "date": "2026-12-15",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
