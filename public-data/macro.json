@@ -340,27 +340,27 @@
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-8.0%",
-          "date": "2026-12-14",
+          "display": "-8.8%",
+          "date": "2026-12-15",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 25,952",
+          "detail": "Index 25,728",
           "week": {
             "dir": "down",
-            "text": "−1.9 pts",
-            "since": "2026-12-07"
+            "text": "−3.5 pts",
+            "since": "2026-12-08"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "41",
-          "date": "2026-12-14",
+          "display": "39",
+          "date": "2026-12-15",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -370,8 +370,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−2",
-            "since": "2026-12-07"
+            "text": "−5",
+            "since": "2026-12-08"
           }
         }
       ]
