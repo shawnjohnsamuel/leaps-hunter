@@ -162,19 +162,19 @@
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "385 bp",
-          "date": "2026-12-14",
+          "display": "391 bp",
+          "date": "2026-12-15",
           "percentile": 98.0,
           "history_from": "2023-12-18",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change +51 bp",
+          "detail": "20-day change +48 bp",
           "week": {
             "dir": "up",
-            "text": "+22 bp",
-            "since": "2026-12-07"
+            "text": "+31 bp",
+            "since": "2026-12-08"
           }
         },
         {
@@ -182,7 +182,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-14",
+          "date": "2026-12-15",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -302,9 +302,9 @@
           "id": "sofr",
           "label": "Overnight bank lending rate",
           "technical": "SOFR",
-          "display": "4.14%",
-          "date": "2026-12-14",
-          "percentile": 67.0,
+          "display": "4.20%",
+          "date": "2026-12-15",
+          "percentile": 67.6,
           "history_from": "2018-04-03",
           "status": "neutral",
           "counts_toward_R": null,
@@ -313,17 +313,17 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.23 pts",
-            "since": "2026-12-07"
+            "text": "+0.29 pts",
+            "since": "2026-12-08"
           }
         },
         {
           "id": "ig_oas",
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
-          "display": "101 bp",
-          "date": "2026-12-14",
-          "percentile": 91.1,
+          "display": "103 bp",
+          "date": "2026-12-15",
+          "percentile": 93.4,
           "history_from": "2023-12-18",
           "status": "warning",
           "counts_toward_R": null,
@@ -332,8 +332,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+5 bp",
-            "since": "2026-12-07"
+            "text": "+8 bp",
+            "since": "2026-12-08"
           }
         },
         {
