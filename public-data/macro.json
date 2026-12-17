@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-16",
-  "as_of": "2026-12-14",
+  "date": "2026-12-17",
+  "as_of": "2026-12-15",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
   "regime": {
@@ -15,8 +15,8 @@
     "score_threshold_normal": 75,
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
-    "R_week_ago": null,
-    "R_week_ago_date": null
+    "R_week_ago": 3,
+    "R_week_ago_date": "2026-12-10"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -92,7 +92,8 @@
     {"date": "2026-12-13", "R": 3},
     {"date": "2026-12-14", "R": 3},
     {"date": "2026-12-15", "R": 3},
-    {"date": "2026-12-16", "R": 3}
+    {"date": "2026-12-16", "R": 3},
+    {"date": "2026-12-17", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -143,9 +144,9 @@
           "id": "baa10y_spread",
           "label": "Corporate credit premium",
           "technical": "BAA–10Y spread",
-          "display": "1.62 pts",
-          "date": "2026-12-14",
-          "percentile": 13.8,
+          "display": "1.65 pts",
+          "date": "2026-12-15",
+          "percentile": 15.9,
           "history_from": "1986-01-02",
           "status": "stressed",
           "counts_toward_R": true,
@@ -154,27 +155,27 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.06 pts",
-            "since": "2026-12-07"
+            "text": "+0.10 pts",
+            "since": "2026-12-08"
           }
         },
         {
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "391 bp",
-          "date": "2026-12-15",
-          "percentile": 98.0,
+          "display": "389 bp",
+          "date": "2026-12-16",
+          "percentile": 97.8,
           "history_from": "2023-12-18",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change +48 bp",
+          "detail": "20-day change +42 bp",
           "week": {
             "dir": "up",
-            "text": "+31 bp",
-            "since": "2026-12-08"
+            "text": "+24 bp",
+            "since": "2026-12-09"
           }
         },
         {
@@ -182,7 +183,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -240,18 +241,18 @@
           "label": "Long-term inflation expectations",
           "technical": "5y5y breakeven",
           "display": "2.11%",
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "percentile": 25.9,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change -5 bp",
+          "detail": "10-day change -2 bp",
           "week": {
-            "dir": "down",
-            "text": "−0.02 pts",
-            "since": "2026-12-08"
+            "dir": "up",
+            "text": "+0.03 pts",
+            "since": "2026-12-09"
           }
         },
         {
@@ -302,9 +303,9 @@
           "id": "sofr",
           "label": "Overnight bank lending rate",
           "technical": "SOFR",
-          "display": "4.20%",
-          "date": "2026-12-15",
-          "percentile": 67.6,
+          "display": "4.18%",
+          "date": "2026-12-16",
+          "percentile": 67.4,
           "history_from": "2018-04-03",
           "status": "neutral",
           "counts_toward_R": null,
@@ -313,8 +314,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.29 pts",
-            "since": "2026-12-08"
+            "text": "+0.27 pts",
+            "since": "2026-12-09"
           }
         },
         {
@@ -322,8 +323,8 @@
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
           "display": "103 bp",
-          "date": "2026-12-15",
-          "percentile": 93.4,
+          "date": "2026-12-16",
+          "percentile": 93.2,
           "history_from": "2023-12-18",
           "status": "warning",
           "counts_toward_R": null,
@@ -333,34 +334,34 @@
           "week": {
             "dir": "up",
             "text": "+8 bp",
-            "since": "2026-12-08"
+            "since": "2026-12-09"
           }
         },
         {
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-8.8%",
-          "date": "2026-12-15",
+          "display": "-7.0%",
+          "date": "2026-12-16",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 25,728",
+          "detail": "Index 26,253",
           "week": {
             "dir": "down",
-            "text": "−3.5 pts",
-            "since": "2026-12-08"
+            "text": "−2.2 pts",
+            "since": "2026-12-09"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "39",
-          "date": "2026-12-15",
+          "display": "44",
+          "date": "2026-12-16",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -370,8 +371,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−5",
-            "since": "2026-12-08"
+            "text": "−2",
+            "since": "2026-12-09"
           }
         }
       ]
