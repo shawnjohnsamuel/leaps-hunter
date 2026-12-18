@@ -164,19 +164,19 @@
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "389 bp",
-          "date": "2026-12-16",
-          "percentile": 97.8,
-          "history_from": "2023-12-18",
+          "display": "371 bp",
+          "date": "2026-12-17",
+          "percentile": 95.9,
+          "history_from": "2023-12-19",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change +42 bp",
+          "detail": "20-day change +19 bp",
           "week": {
-            "dir": "up",
-            "text": "+24 bp",
-            "since": "2026-12-09"
+            "dir": "down",
+            "text": "−5 bp",
+            "since": "2026-12-10"
           }
         },
         {
@@ -184,7 +184,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-16",
+          "date": "2026-12-17",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -323,10 +323,10 @@
           "id": "ig_oas",
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
-          "display": "103 bp",
-          "date": "2026-12-16",
-          "percentile": 93.2,
-          "history_from": "2023-12-18",
+          "display": "99 bp",
+          "date": "2026-12-17",
+          "percentile": 87.9,
+          "history_from": "2023-12-19",
           "status": "warning",
           "counts_toward_R": null,
           "why": "Borrowing costs for big, financially strong companies, the tech giants among them, are higher than usual.",
@@ -334,8 +334,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+8 bp",
-            "since": "2026-12-09"
+            "text": "+2 bp",
+            "since": "2026-12-10"
           }
         },
         {
