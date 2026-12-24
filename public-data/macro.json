@@ -168,19 +168,19 @@
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "358 bp",
-          "date": "2026-12-22",
-          "percentile": 93.1,
+          "display": "355 bp",
+          "date": "2026-12-23",
+          "percentile": 92.1,
           "history_from": "2023-12-26",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change -14 bp",
+          "detail": "20-day change -22 bp",
           "week": {
             "dir": "down",
-            "text": "−33 bp",
-            "since": "2026-12-15"
+            "text": "−34 bp",
+            "since": "2026-12-16"
           }
         },
         {
@@ -188,7 +188,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -327,9 +327,9 @@
           "id": "ig_oas",
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
-          "display": "97 bp",
-          "date": "2026-12-22",
-          "percentile": 84.6,
+          "display": "96 bp",
+          "date": "2026-12-23",
+          "percentile": 80.9,
           "history_from": "2023-12-26",
           "status": "warning",
           "counts_toward_R": null,
@@ -338,8 +338,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−6 bp",
-            "since": "2026-12-15"
+            "text": "−7 bp",
+            "since": "2026-12-16"
           }
         },
         {
