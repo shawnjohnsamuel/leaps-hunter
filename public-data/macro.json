@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-23",
-  "as_of": "2026-12-21",
+  "date": "2026-12-24",
+  "as_of": "2026-12-22",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
   "regime": {
@@ -16,7 +16,7 @@
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
     "R_week_ago": 3,
-    "R_week_ago_date": "2026-12-16"
+    "R_week_ago_date": "2026-12-17"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -97,7 +97,8 @@
     {"date": "2026-12-18", "R": 3},
     {"date": "2026-12-21", "R": 3},
     {"date": "2026-12-22", "R": 3},
-    {"date": "2026-12-23", "R": 3}
+    {"date": "2026-12-23", "R": 3},
+    {"date": "2026-12-24", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -124,9 +125,9 @@
           "id": "real_30y",
           "label": "Long-term rate after inflation",
           "technical": "Real 30-year yield (TIPS)",
-          "display": "3.26%",
-          "date": "2026-12-21",
-          "percentile": 99.6,
+          "display": "3.25%",
+          "date": "2026-12-22",
+          "percentile": 99.5,
           "history_from": "2010-02-22",
           "status": "stressed",
           "counts_toward_R": true,
@@ -135,8 +136,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.11 pts",
-            "since": "2026-12-14"
+            "text": "+0.09 pts",
+            "since": "2026-12-15"
           }
         }
       ]
@@ -148,9 +149,9 @@
           "id": "baa10y_spread",
           "label": "Corporate credit premium",
           "technical": "BAA–10Y spread",
-          "display": "1.56 pts",
-          "date": "2026-12-21",
-          "percentile": 9.7,
+          "display": "1.58 pts",
+          "date": "2026-12-22",
+          "percentile": 11.1,
           "history_from": "1986-01-02",
           "status": "stressed",
           "counts_toward_R": true,
@@ -159,8 +160,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−0.06 pts",
-            "since": "2026-12-14"
+            "text": "−0.07 pts",
+            "since": "2026-12-15"
           }
         },
         {
@@ -207,7 +208,7 @@
           "label": "10-year interest rate",
           "technical": "10-year Treasury yield",
           "display": "5.02%",
-          "date": "2026-12-21",
+          "date": "2026-12-22",
           "percentile": 46.4,
           "history_from": "1962-01-02",
           "status": "neutral",
@@ -217,17 +218,17 @@
           "detail": "10-day change +1 bp",
           "week": {
             "dir": "up",
-            "text": "+0.16 pts",
-            "since": "2026-12-14"
+            "text": "+0.18 pts",
+            "since": "2026-12-15"
           }
         },
         {
           "id": "real_10y",
           "label": "10-year rate after inflation",
           "technical": "Real 10-year yield (TIPS)",
-          "display": "2.87%",
-          "date": "2026-12-21",
-          "percentile": 99.3,
+          "display": "2.86%",
+          "date": "2026-12-22",
+          "percentile": 99.2,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
@@ -237,7 +238,7 @@
           "week": {
             "dir": "up",
             "text": "+0.09 pts",
-            "since": "2026-12-14"
+            "since": "2026-12-15"
           }
         },
         {
@@ -245,18 +246,18 @@
           "label": "Long-term inflation expectations",
           "technical": "5y5y breakeven",
           "display": "2.16%",
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "percentile": 31.3,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change +3 bp",
+          "detail": "10-day change +8 bp",
           "week": {
             "dir": "up",
             "text": "+0.05 pts",
-            "since": "2026-12-15"
+            "since": "2026-12-16"
           }
         },
         {
@@ -264,7 +265,7 @@
           "label": "Inflation-shock brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-21",
+          "date": "2026-12-22",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -307,9 +308,9 @@
           "id": "sofr",
           "label": "Overnight bank lending rate",
           "technical": "SOFR",
-          "display": "4.17%",
-          "date": "2026-12-22",
-          "percentile": 67.3,
+          "display": "4.19%",
+          "date": "2026-12-23",
+          "percentile": 67.6,
           "history_from": "2018-04-03",
           "status": "neutral",
           "counts_toward_R": null,
@@ -317,9 +318,9 @@
           "rule": "Background only: never lights amber or red",
           "detail": null,
           "week": {
-            "dir": "down",
-            "text": "−0.03 pts",
-            "since": "2026-12-15"
+            "dir": "up",
+            "text": "+0.01 pts",
+            "since": "2026-12-16"
           }
         },
         {
@@ -345,27 +346,27 @@
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-2.6%",
-          "date": "2026-12-22",
+          "display": "-1.5%",
+          "date": "2026-12-23",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 27,528",
+          "detail": "Index 27,865",
           "week": {
             "dir": "up",
-            "text": "+6.2 pts",
-            "since": "2026-12-15"
+            "text": "+5.5 pts",
+            "since": "2026-12-16"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "53",
-          "date": "2026-12-22",
+          "display": "56",
+          "date": "2026-12-23",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -375,8 +376,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+14",
-            "since": "2026-12-15"
+            "text": "+12",
+            "since": "2026-12-16"
           }
         }
       ]
