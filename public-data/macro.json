@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-24",
-  "as_of": "2026-12-22",
+  "date": "2026-12-25",
+  "as_of": "2026-12-23",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
   "regime": {
@@ -16,7 +16,7 @@
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
     "R_week_ago": 3,
-    "R_week_ago_date": "2026-12-17"
+    "R_week_ago_date": "2026-12-18"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -98,7 +98,8 @@
     {"date": "2026-12-21", "R": 3},
     {"date": "2026-12-22", "R": 3},
     {"date": "2026-12-23", "R": 3},
-    {"date": "2026-12-24", "R": 3}
+    {"date": "2026-12-24", "R": 3},
+    {"date": "2026-12-25", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -150,7 +151,7 @@
           "label": "Corporate credit premium",
           "technical": "BAA–10Y spread",
           "display": "1.58 pts",
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "percentile": 11.1,
           "history_from": "1986-01-02",
           "status": "stressed",
@@ -161,7 +162,7 @@
           "week": {
             "dir": "down",
             "text": "−0.07 pts",
-            "since": "2026-12-15"
+            "since": "2026-12-16"
           }
         },
         {
@@ -245,19 +246,19 @@
           "id": "breakeven_5y5y",
           "label": "Long-term inflation expectations",
           "technical": "5y5y breakeven",
-          "display": "2.16%",
-          "date": "2026-12-23",
-          "percentile": 31.3,
+          "display": "2.18%",
+          "date": "2026-12-24",
+          "percentile": 33.7,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change +8 bp",
+          "detail": "10-day change +6 bp",
           "week": {
             "dir": "up",
-            "text": "+0.05 pts",
-            "since": "2026-12-16"
+            "text": "+0.03 pts",
+            "since": "2026-12-17"
           }
         },
         {
@@ -346,27 +347,27 @@
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-1.5%",
-          "date": "2026-12-23",
+          "display": "-1.0%",
+          "date": "2026-12-24",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 27,865",
+          "detail": "Index 28,004",
           "week": {
             "dir": "up",
-            "text": "+5.5 pts",
-            "since": "2026-12-16"
+            "text": "+1.9 pts",
+            "since": "2026-12-17"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "56",
-          "date": "2026-12-23",
+          "display": "57",
+          "date": "2026-12-24",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -376,8 +377,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+12",
-            "since": "2026-12-16"
+            "text": "+4",
+            "since": "2026-12-17"
           }
         }
       ]
