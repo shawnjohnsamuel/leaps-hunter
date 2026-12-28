@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "as_of": "2026-12-23",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
@@ -16,7 +16,7 @@
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
     "R_week_ago": 3,
-    "R_week_ago_date": "2026-12-18"
+    "R_week_ago_date": "2026-12-21"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -100,7 +100,8 @@
     {"date": "2026-12-23", "R": 3},
     {"date": "2026-12-24", "R": 3},
     {"date": "2026-12-25", "R": 3},
-    {"date": "2026-12-27", "R": 3}
+    {"date": "2026-12-27", "R": 3},
+    {"date": "2026-12-28", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -170,19 +171,19 @@
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "355 bp",
-          "date": "2026-12-23",
-          "percentile": 92.1,
-          "history_from": "2023-12-26",
+          "display": "353 bp",
+          "date": "2026-12-24",
+          "percentile": 91.3,
+          "history_from": "2023-12-29",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change -22 bp",
+          "detail": "20-day change -24 bp",
           "week": {
             "dir": "down",
-            "text": "−34 bp",
-            "since": "2026-12-16"
+            "text": "−18 bp",
+            "since": "2026-12-17"
           }
         },
         {
@@ -190,7 +191,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-23",
+          "date": "2026-12-24",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -310,9 +311,9 @@
           "id": "sofr",
           "label": "Overnight bank lending rate",
           "technical": "SOFR",
-          "display": "4.19%",
-          "date": "2026-12-23",
-          "percentile": 67.6,
+          "display": "4.22%",
+          "date": "2026-12-24",
+          "percentile": 67.9,
           "history_from": "2018-04-03",
           "status": "neutral",
           "counts_toward_R": null,
@@ -321,8 +322,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.01 pts",
-            "since": "2026-12-16"
+            "text": "+0.05 pts",
+            "since": "2026-12-17"
           }
         },
         {
@@ -330,9 +331,9 @@
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
           "display": "96 bp",
-          "date": "2026-12-23",
-          "percentile": 80.9,
-          "history_from": "2023-12-26",
+          "date": "2026-12-24",
+          "percentile": 81.1,
+          "history_from": "2023-12-29",
           "status": "warning",
           "counts_toward_R": null,
           "why": "Borrowing costs for big, financially strong companies, the tech giants among them, are higher than usual.",
@@ -340,8 +341,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−7 bp",
-            "since": "2026-12-16"
+            "text": "−3 bp",
+            "since": "2026-12-17"
           }
         },
         {
