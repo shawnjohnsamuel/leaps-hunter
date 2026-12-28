@@ -128,9 +128,9 @@
           "id": "real_30y",
           "label": "Long-term rate after inflation",
           "technical": "Real 30-year yield (TIPS)",
-          "display": "3.25%",
-          "date": "2026-12-22",
-          "percentile": 99.5,
+          "display": "3.27%",
+          "date": "2026-12-24",
+          "percentile": 99.6,
           "history_from": "2010-02-22",
           "status": "stressed",
           "counts_toward_R": true,
@@ -139,8 +139,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.09 pts",
-            "since": "2026-12-15"
+            "text": "+0.03 pts",
+            "since": "2026-12-17"
           }
         }
       ]
@@ -210,38 +210,38 @@
           "id": "nominal_10y",
           "label": "10-year interest rate",
           "technical": "10-year Treasury yield",
-          "display": "5.02%",
-          "date": "2026-12-22",
-          "percentile": 46.4,
+          "display": "5.04%",
+          "date": "2026-12-24",
+          "percentile": 46.6,
           "history_from": "1962-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the 10-year rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 35 bp in 10 days, together with the other two",
-          "detail": "10-day change +1 bp",
+          "detail": "10-day change +11 bp",
           "week": {
             "dir": "up",
-            "text": "+0.18 pts",
-            "since": "2026-12-15"
+            "text": "+0.05 pts",
+            "since": "2026-12-17"
           }
         },
         {
           "id": "real_10y",
           "label": "10-year rate after inflation",
           "technical": "Real 10-year yield (TIPS)",
-          "display": "2.86%",
-          "date": "2026-12-22",
-          "percentile": 99.2,
+          "display": "2.87%",
+          "date": "2026-12-24",
+          "percentile": 99.3,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the after-inflation rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 40 bp in 10 days, together with the other two",
-          "detail": "10-day change -2 bp",
+          "detail": "10-day change +7 bp",
           "week": {
             "dir": "up",
-            "text": "+0.09 pts",
-            "since": "2026-12-15"
+            "text": "+0.01 pts",
+            "since": "2026-12-17"
           }
         },
         {
@@ -268,7 +268,7 @@
           "label": "Inflation-shock brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-22",
+          "date": "2026-12-24",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -287,19 +287,19 @@
           "id": "net_liquidity",
           "label": "Fed liquidity",
           "technical": "Fed balance sheet − TGA − reverse repo",
-          "display": "$5,890 bn",
-          "date": "2026-12-16",
-          "percentile": 81.4,
+          "display": "$5,856 bn",
+          "date": "2026-12-23",
+          "percentile": 80.3,
           "history_from": "2003-02-12",
           "status": "neutral",
           "counts_toward_R": false,
           "why": "The Fed is not draining money from the financial system compared with three months ago.",
           "rule": "A warning sign when lower than 13 weeks ago",
-          "detail": "13-week change +26 bn",
+          "detail": "13-week change +86 bn",
           "week": {
-            "dir": "up",
-            "text": "+$15 bn",
-            "since": "2026-12-09"
+            "dir": "down",
+            "text": "−$34 bn",
+            "since": "2026-12-16"
           }
         }
       ]
