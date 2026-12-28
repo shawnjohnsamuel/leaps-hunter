@@ -248,19 +248,19 @@
           "id": "breakeven_5y5y",
           "label": "Long-term inflation expectations",
           "technical": "5y5y breakeven",
-          "display": "2.18%",
-          "date": "2026-12-24",
-          "percentile": 33.7,
+          "display": "2.17%",
+          "date": "2026-12-28",
+          "percentile": 32.5,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change +6 bp",
+          "detail": "10-day change +8 bp",
           "week": {
-            "dir": "up",
-            "text": "+0.03 pts",
-            "since": "2026-12-17"
+            "dir": "flat",
+            "text": "no change",
+            "since": "2026-12-21"
           }
         },
         {
