@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-29",
-  "as_of": "2026-12-23",
+  "date": "2026-12-30",
+  "as_of": "2026-12-24",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
   "regime": {
@@ -16,7 +16,7 @@
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
     "R_week_ago": 3,
-    "R_week_ago_date": "2026-12-22"
+    "R_week_ago_date": "2026-12-23"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -102,7 +102,8 @@
     {"date": "2026-12-25", "R": 3},
     {"date": "2026-12-27", "R": 3},
     {"date": "2026-12-28", "R": 3},
-    {"date": "2026-12-29", "R": 3}
+    {"date": "2026-12-29", "R": 3},
+    {"date": "2026-12-30", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -130,7 +131,7 @@
           "label": "Long-term rate after inflation",
           "technical": "Real 30-year yield (TIPS)",
           "display": "3.27%",
-          "date": "2026-12-24",
+          "date": "2026-12-28",
           "percentile": 99.6,
           "history_from": "2010-02-22",
           "status": "stressed",
@@ -140,8 +141,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.03 pts",
-            "since": "2026-12-17"
+            "text": "+0.01 pts",
+            "since": "2026-12-21"
           }
         }
       ]
@@ -153,9 +154,9 @@
           "id": "baa10y_spread",
           "label": "Corporate credit premium",
           "technical": "BAA–10Y spread",
-          "display": "1.58 pts",
-          "date": "2026-12-23",
-          "percentile": 11.1,
+          "display": "1.57 pts",
+          "date": "2026-12-24",
+          "percentile": 10.4,
           "history_from": "1986-01-02",
           "status": "stressed",
           "counts_toward_R": true,
@@ -164,27 +165,27 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−0.07 pts",
-            "since": "2026-12-16"
+            "text": "−0.02 pts",
+            "since": "2026-12-17"
           }
         },
         {
           "id": "hy_oas",
           "label": "Junk-bond risk premium",
           "technical": "High-yield OAS",
-          "display": "352 bp",
-          "date": "2026-12-28",
-          "percentile": 90.8,
+          "display": "351 bp",
+          "date": "2026-12-29",
+          "percentile": 90.3,
           "history_from": "2023-12-31",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "Junk-bond premiums are calm, with no sign of credit stress.",
           "rule": "Credit-stress brake input: trips at 550 bp, or on a 150 bp jump in 20 days above 450 bp",
-          "detail": "20-day change -16 bp",
+          "detail": "20-day change -9 bp",
           "week": {
             "dir": "down",
-            "text": "−5 bp",
-            "since": "2026-12-21"
+            "text": "−7 bp",
+            "since": "2026-12-22"
           }
         },
         {
@@ -192,7 +193,7 @@
           "label": "Credit-stress brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -212,18 +213,18 @@
           "label": "10-year interest rate",
           "technical": "10-year Treasury yield",
           "display": "5.04%",
-          "date": "2026-12-24",
+          "date": "2026-12-28",
           "percentile": 46.6,
           "history_from": "1962-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the 10-year rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 35 bp in 10 days, together with the other two",
-          "detail": "10-day change +11 bp",
+          "detail": "10-day change +16 bp",
           "week": {
             "dir": "up",
-            "text": "+0.05 pts",
-            "since": "2026-12-17"
+            "text": "+0.02 pts",
+            "since": "2026-12-21"
           }
         },
         {
@@ -231,32 +232,13 @@
           "label": "10-year rate after inflation",
           "technical": "Real 10-year yield (TIPS)",
           "display": "2.87%",
-          "date": "2026-12-24",
-          "percentile": 99.3,
+          "date": "2026-12-28",
+          "percentile": 99.2,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the after-inflation rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 40 bp in 10 days, together with the other two",
-          "detail": "10-day change +7 bp",
-          "week": {
-            "dir": "up",
-            "text": "+0.01 pts",
-            "since": "2026-12-17"
-          }
-        },
-        {
-          "id": "breakeven_5y5y",
-          "label": "Long-term inflation expectations",
-          "technical": "5y5y breakeven",
-          "display": "2.17%",
-          "date": "2026-12-28",
-          "percentile": 32.5,
-          "history_from": "2003-01-02",
-          "status": "neutral",
-          "counts_toward_R": null,
-          "why": "No sharp move in expected inflation in the past two weeks.",
-          "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
           "detail": "10-day change +8 bp",
           "week": {
             "dir": "flat",
@@ -265,11 +247,30 @@
           }
         },
         {
+          "id": "breakeven_5y5y",
+          "label": "Long-term inflation expectations",
+          "technical": "5y5y breakeven",
+          "display": "2.20%",
+          "date": "2026-12-29",
+          "percentile": 36.4,
+          "history_from": "2003-01-02",
+          "status": "warning",
+          "counts_toward_R": null,
+          "why": "Expected inflation has climbed quickly in the past two weeks.",
+          "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
+          "detail": "10-day change +11 bp",
+          "week": {
+            "dir": "up",
+            "text": "+0.04 pts",
+            "since": "2026-12-22"
+          }
+        },
+        {
           "id": "inflation_duration_shock",
           "label": "Inflation-shock brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-24",
+          "date": "2026-12-28",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -312,9 +313,9 @@
           "id": "sofr",
           "label": "Overnight bank lending rate",
           "technical": "SOFR",
-          "display": "4.22%",
-          "date": "2026-12-28",
-          "percentile": 67.9,
+          "display": "4.21%",
+          "date": "2026-12-29",
+          "percentile": 67.8,
           "history_from": "2018-04-03",
           "status": "neutral",
           "counts_toward_R": null,
@@ -323,8 +324,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.05 pts",
-            "since": "2026-12-21"
+            "text": "+0.04 pts",
+            "since": "2026-12-22"
           }
         },
         {
@@ -332,8 +333,8 @@
           "label": "Big-company borrowing premium",
           "technical": "Investment-grade OAS",
           "display": "96 bp",
-          "date": "2026-12-28",
-          "percentile": 81.1,
+          "date": "2026-12-29",
+          "percentile": 81.0,
           "history_from": "2023-12-31",
           "status": "warning",
           "counts_toward_R": null,
@@ -341,36 +342,36 @@
           "rule": "Background only: amber above 80% of its last three years",
           "detail": null,
           "week": {
-            "dir": "flat",
-            "text": "no change",
-            "since": "2026-12-21"
+            "dir": "down",
+            "text": "−1 bp",
+            "since": "2026-12-22"
           }
         },
         {
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-1.4%",
-          "date": "2026-12-28",
+          "display": "-2.0%",
+          "date": "2026-12-29",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 27,925",
+          "detail": "Index 27,756",
           "week": {
-            "dir": "down",
-            "text": "−0.1 pts",
-            "since": "2026-12-21"
+            "dir": "up",
+            "text": "+0.6 pts",
+            "since": "2026-12-22"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "56",
-          "date": "2026-12-28",
+          "display": "54",
+          "date": "2026-12-29",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -379,9 +380,9 @@
           "rule": "Background only: amber above 70 (overbought) or below 30 (oversold)",
           "detail": null,
           "week": {
-            "dir": "flat",
-            "text": "no change",
-            "since": "2026-12-21"
+            "dir": "up",
+            "text": "+1",
+            "since": "2026-12-22"
           }
         }
       ]
