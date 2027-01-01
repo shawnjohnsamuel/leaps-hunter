@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "public-macro",
   "disclaimer": "Public market data (FRED, Shiller CAPE) read through a rules-based research framework. Not financial advice.",
-  "date": "2026-12-31",
-  "as_of": "2026-12-29",
+  "date": "2027-01-01",
+  "as_of": "2026-12-30",
   "framework_version": "7.0",
   "headline": "Three of the four warning signs are on: stocks are expensive, lenders are pricing in very little risk, and long-term interest rates after inflation are high. That puts the screener in restricted mode: it only takes its strongest setups, at half its usual size.",
   "regime": {
@@ -16,7 +16,7 @@
     "kelly_multiplier": 0.125,
     "size_vs_normal": 0.5,
     "R_week_ago": 3,
-    "R_week_ago_date": "2026-12-24"
+    "R_week_ago_date": "2026-12-25"
   },
   "history": [
     {"date": "2026-09-03", "R": 4},
@@ -104,7 +104,8 @@
     {"date": "2026-12-28", "R": 3},
     {"date": "2026-12-29", "R": 3},
     {"date": "2026-12-30", "R": 3},
-    {"date": "2026-12-31", "R": 3}
+    {"date": "2026-12-31", "R": 3},
+    {"date": "2027-01-01", "R": 3}
   ],
   "hard_gate_active": false,
   "sources_ok": true,
@@ -131,9 +132,9 @@
           "id": "real_30y",
           "label": "Long-term rate after inflation",
           "technical": "Real 30-year yield (TIPS)",
-          "display": "3.29%",
-          "date": "2026-12-29",
-          "percentile": 99.7,
+          "display": "3.31%",
+          "date": "2026-12-30",
+          "percentile": 99.8,
           "history_from": "2010-02-22",
           "status": "stressed",
           "counts_toward_R": true,
@@ -142,8 +143,8 @@
           "detail": null,
           "week": {
             "dir": "up",
-            "text": "+0.04 pts",
-            "since": "2026-12-22"
+            "text": "+0.05 pts",
+            "since": "2026-12-23"
           }
         }
       ]
@@ -155,9 +156,9 @@
           "id": "baa10y_spread",
           "label": "Corporate credit premium",
           "technical": "BAA–10Y spread",
-          "display": "1.57 pts",
-          "date": "2026-12-29",
-          "percentile": 10.4,
+          "display": "1.59 pts",
+          "date": "2026-12-30",
+          "percentile": 11.8,
           "history_from": "1986-01-02",
           "status": "stressed",
           "counts_toward_R": true,
@@ -165,9 +166,9 @@
           "rule": "A warning sign when below 20% of its history: credit priced for perfection",
           "detail": null,
           "week": {
-            "dir": "down",
-            "text": "−0.01 pts",
-            "since": "2026-12-22"
+            "dir": "up",
+            "text": "+0.01 pts",
+            "since": "2026-12-23"
           }
         },
         {
@@ -213,57 +214,57 @@
           "id": "nominal_10y",
           "label": "10-year interest rate",
           "technical": "10-year Treasury yield",
-          "display": "5.07%",
-          "date": "2026-12-29",
+          "display": "5.06%",
+          "date": "2026-12-30",
           "percentile": 46.9,
           "history_from": "1962-01-02",
           "status": "warning",
           "counts_toward_R": null,
           "why": "The 10-year rate has climbed quickly in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 35 bp in 10 days, together with the other two",
-          "detail": "10-day change +21 bp",
+          "detail": "10-day change +22 bp",
           "week": {
             "dir": "up",
-            "text": "+0.05 pts",
-            "since": "2026-12-22"
+            "text": "+0.03 pts",
+            "since": "2026-12-23"
           }
         },
         {
           "id": "real_10y",
           "label": "10-year rate after inflation",
           "technical": "Real 10-year yield (TIPS)",
-          "display": "2.89%",
-          "date": "2026-12-29",
+          "display": "2.90%",
+          "date": "2026-12-30",
           "percentile": 99.5,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in the after-inflation rate in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 40 bp in 10 days, together with the other two",
-          "detail": "10-day change +11 bp",
+          "detail": "10-day change +13 bp",
           "week": {
             "dir": "up",
-            "text": "+0.03 pts",
-            "since": "2026-12-22"
+            "text": "+0.04 pts",
+            "since": "2026-12-23"
           }
         },
         {
           "id": "breakeven_5y5y",
           "label": "Long-term inflation expectations",
           "technical": "5y5y breakeven",
-          "display": "2.17%",
-          "date": "2026-12-30",
-          "percentile": 32.5,
+          "display": "2.18%",
+          "date": "2026-12-31",
+          "percentile": 33.7,
           "history_from": "2003-01-02",
           "status": "neutral",
           "counts_toward_R": null,
           "why": "No sharp move in expected inflation in the past two weeks.",
           "rule": "Inflation-shock brake input: trips when this rises 20 bp in 10 days, together with the other two",
-          "detail": "10-day change +6 bp",
+          "detail": "10-day change +7 bp",
           "week": {
-            "dir": "up",
-            "text": "+0.01 pts",
-            "since": "2026-12-23"
+            "dir": "flat",
+            "text": "no change",
+            "since": "2026-12-24"
           }
         },
         {
@@ -271,7 +272,7 @@
           "label": "Inflation-shock brake",
           "technical": "Hard gate",
           "display": "Off",
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -290,19 +291,19 @@
           "id": "net_liquidity",
           "label": "Fed liquidity",
           "technical": "Fed balance sheet − TGA − reverse repo",
-          "display": "$5,856 bn",
-          "date": "2026-12-23",
-          "percentile": 80.3,
+          "display": "$5,851 bn",
+          "date": "2026-12-30",
+          "percentile": 80.2,
           "history_from": "2003-02-12",
           "status": "neutral",
           "counts_toward_R": false,
           "why": "The Fed is not draining money from the financial system compared with three months ago.",
           "rule": "A warning sign when lower than 13 weeks ago",
-          "detail": "13-week change +86 bn",
+          "detail": "13-week change +68 bn",
           "week": {
             "dir": "down",
-            "text": "−$34 bn",
-            "since": "2026-12-16"
+            "text": "−$6 bn",
+            "since": "2026-12-23"
           }
         }
       ]
@@ -352,27 +353,27 @@
           "id": "ndx_200d",
           "label": "Tech stocks' trend",
           "technical": "Nasdaq-100 vs its 200-day average",
-          "display": "-2.8%",
-          "date": "2026-12-30",
+          "display": "-3.9%",
+          "date": "2026-12-31",
           "percentile": null,
           "history_from": null,
           "status": "warning",
           "counts_toward_R": null,
           "why": "Tech stocks are below their 200-day average, a sign the uptrend has weakened.",
           "rule": "Background only: amber below the 200-day average, red 10% below",
-          "detail": "Index 27,555",
+          "detail": "Index 27,264",
           "week": {
             "dir": "down",
-            "text": "−1.3 pts",
-            "since": "2026-12-23"
+            "text": "−2.8 pts",
+            "since": "2026-12-24"
           }
         },
         {
           "id": "ndx_rsi",
           "label": "Tech stocks' momentum",
           "technical": "Nasdaq-100 RSI (14 days)",
-          "display": "52",
-          "date": "2026-12-30",
+          "display": "49",
+          "date": "2026-12-31",
           "percentile": null,
           "history_from": null,
           "status": "neutral",
@@ -382,8 +383,8 @@
           "detail": null,
           "week": {
             "dir": "down",
-            "text": "−4",
-            "since": "2026-12-23"
+            "text": "−8",
+            "since": "2026-12-24"
           }
         }
       ]
